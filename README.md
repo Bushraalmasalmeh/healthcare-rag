@@ -3,6 +3,9 @@
 Local question answering over healthcare documents. Everything runs on this machine:
 Hugging Face models, LLM served by Ollama, ChromaDB vector store.
 
+**See it without installing anything:** [notebooks/demo.ipynb](notebooks/demo.ipynb) shows real
+Arabic and English questions with their answers, sources and timings.
+
 > Informational tool only — not a substitute for professional medical judgement.
 
 ## Stack
@@ -23,6 +26,8 @@ AI Model/
 ├── .env.example              # copy to .env to override settings
 ├── setup.bat / setup.ps1     # one-click setup (Windows)
 ├── run.bat                   # one-click start: builds index if needed, opens the chat
+├── run_api.bat               # one-click start of the HTTP API (docs at /docs)
+├── notebooks/demo.ipynb      # demo with saved outputs (readable on GitHub)
 ├── .streamlit/config.toml    # local-only server, no usage statistics
 ├── ollama/
 │   └── Modelfile             # custom Ollama model (temperature, context size)
@@ -189,6 +194,29 @@ Known limitation: with a 3B model, answers built from a single weakly matching s
 another language can be imprecise (e.g. "salt" instead of "sodium"). These answers carry a
 low-confidence warning, and any number in an answer that does not appear in its sources is
 flagged.
+
+## HTTP API
+Other applications can use the assistant over HTTP. Double-click `run_api.bat`, or:
+```powershell
+python scripts/serve_api.py        # http://127.0.0.1:8000, interactive docs at /docs
+```
+| Endpoint | What it does |
+|---|---|
+| `POST /ask` | `{"question": "...", "source_language": "ar" or "en" (optional)}` → answer with `[n]` markers, citations (file, pages, relevance, excerpt), `refused`, `emergency` + `safety_notice`, warnings, disclaimer |
+| `POST /search` | `{"query": "...", "k": 5}` → most relevant passages, no answer generated |
+| `GET /documents` | the documents in use |
+| `GET /health` | status, document and passage counts, model names |
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/ask -ContentType "application/json" -Body '{"question": "What is the A1C goal for people with diabetes?"}'
+```
+Listens on `127.0.0.1` only by default. Set `API_KEY` in `.env` to require an `X-API-Key`
+header on every endpoint except `/health`. Requests are handled one at a time on the GPU.
+
+## Demo notebook
+[notebooks/demo.ipynb](notebooks/demo.ipynb) is generated and executed by
+`python scripts/build_demo_notebook.py` (needs `pip install -e .[notebook]`), and saved with its
+outputs so GitHub displays real answers.
 
 ## Evaluation
 ```powershell

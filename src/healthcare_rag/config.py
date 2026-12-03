@@ -47,6 +47,11 @@ RETRIEVAL_TOP_K = int(os.getenv("RETRIEVAL_TOP_K", "5"))
 RETRIEVAL_CANDIDATE_K = int(os.getenv("RETRIEVAL_CANDIDATE_K", "20"))
 RERANK_MIN_SCORE = float(os.getenv("RERANK_MIN_SCORE", "0.1"))   # re-ranker relevance, 0..1
 DENSE_MIN_SCORE = float(os.getenv("DENSE_MIN_SCORE", "0.5"))     # cosine similarity, used without re-ranker
+# API (FastAPI). Localhost only by default. Set API_KEY to require an "X-API-Key" header.
+API_HOST = os.getenv("API_HOST", "127.0.0.1")
+API_PORT = int(os.getenv("API_PORT", "8000"))
+API_KEY = os.getenv("API_KEY", "")
+
 # Evaluation: a larger local model judges whether answers are supported by their sources
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", "qwen2.5:7b")
 

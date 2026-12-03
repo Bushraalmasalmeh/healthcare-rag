@@ -1,0 +1,95 @@
+"""HTTP API with fake models (no GPU, no Ollama)."""
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from healthcare_rag.api import create_app
+from healthcare_rag.generation import I_DONT_KNOW, RAGAnswerer
+
+from test_generation import SOURCES, FakeLLM, FakeRetriever
+
+
+class FakeStore:
+    def __init__(self, n):
+        self.n = n
+
+    def count(self):
+        return self.n
+
+
+def make_client(reply="DASH limits sodium to 2,300 mg per day [1].", sources=SOURCES, api_key="", tmp_path=None,
+                passages=2):
+    retriever = FakeRetriever(sources)
+    retriever.store = FakeStore(passages)
+    processed = tmp_path / "processed"
+    processed.mkdir(exist_ok=True)
+    (processed / "manifest.json").write_text(json.dumps([
+        {"doc_id": "d1", "source": "doc1.pdf", "title": "DASH", "language": "en", "pages": 2, "chars": 10,
+         "warnings": []}]), encoding="utf-8")
+    app = create_app(answerer=RAGAnswerer(retriever, FakeLLM(reply)), api_key=api_key, processed_dir=processed)
+    return TestClient(app)
+
+
+def test_ask_returns_answer_with_citations(tmp_path):
+    with make_client(tmp_path=tmp_path) as client:
+        r = client.post("/ask", json={"question": "How much sodium does DASH allow?"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["answer"] == "DASH limits sodium to 2,300 mg per day [1]."
+    assert body["refused"] is False and body["emergency"] is False and body["language"] == "en"
+    assert body["citations"] == [{"number": 1, "source": "doc1.pdf", "pages": "1", "relevance": 0.9,
+                                  "excerpt": SOURCES[0].text}]
+    assert body["disclaimer"]
+
+
+def test_ask_refuses_without_sources_and_flags_emergency(tmp_path):
+    with make_client(sources=[], tmp_path=tmp_path) as client:
+        body = client.post("/ask", json={"question": "عندي ألم في الصدر"}).json()
+    assert body["refused"] is True and body["answer"] == I_DONT_KNOW["ar"]
+    assert body["emergency"] is True and body["safety_notice"]
+    assert body["citations"] == [] and body["warnings"] == []
+
+
+def test_search_documents_and_health(tmp_path):
+    with make_client(tmp_path=tmp_path) as client:
+        hits = client.post("/search", json={"query": "sodium", "k": 2}).json()["hits"]
+        docs = client.get("/documents").json()
+        health = client.get("/health").json()
+    assert [h["source"] for h in hits] == ["doc1.pdf", "doc2.pdf"]
+    assert docs[0]["title"] == "DASH"
+    assert health["status"] == "ok" and health["documents"] == 1 and health["passages"] == 2
+
+
+def test_health_degraded_when_index_empty(tmp_path):
+    with make_client(tmp_path=tmp_path, passages=0) as client:
+        health = client.get("/health").json()
+    assert health["status"] == "degraded" and health["problems"]
+
+
+@pytest.mark.parametrize("payload", [{"question": ""}, {"question": "x" * 2001}, {"question": "q", "source_language": "fr"}])
+def test_invalid_requests_rejected(tmp_path, payload):
+    with make_client(tmp_path=tmp_path) as client:
+        assert client.post("/ask", json=payload).status_code == 422
+
+
+def test_api_key_required_when_configured(tmp_path):
+    with make_client(tmp_path=tmp_path, api_key="s3cret") as client:
+        assert client.post("/ask", json={"question": "q"}).status_code == 401
+        assert client.post("/ask", json={"question": "q"}, headers={"X-API-Key": "wrong"}).status_code == 401
+        assert client.post("/ask", json={"question": "q"}, headers={"X-API-Key": "s3cret"}).status_code == 200
+        assert client.get("/health").status_code == 200          # health stays open for monitoring
+
+
+def test_llm_failure_returns_503(tmp_path):
+    class BrokenLLM(FakeLLM):
+        def stream(self, messages):
+            raise ConnectionError("Ollama not reachable")
+            yield  # pragma: no cover
+
+    retriever = FakeRetriever(SOURCES)
+    retriever.store = FakeStore(2)
+    app = create_app(answerer=RAGAnswerer(retriever, BrokenLLM("")), api_key="", processed_dir=tmp_path)
+    with TestClient(app) as client:
+        r = client.post("/ask", json={"question": "q"})
+    assert r.status_code == 503 and "Ollama" in r.json()["detail"]
