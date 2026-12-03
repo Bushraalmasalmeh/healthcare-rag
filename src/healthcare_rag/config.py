@@ -1,0 +1,30 @@
+"""Central configuration for the healthcare RAG system.
+
+Values come from environment variables (or a .env file) with safe local defaults.
+"""
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# src/healthcare_rag/config.py -> project root is 3 levels up
+BASE_DIR = Path(__file__).resolve().parents[2]
+load_dotenv(BASE_DIR / ".env")
+
+# Paths
+DATA_RAW_DIR = BASE_DIR / "data" / "raw"
+DATA_PROCESSED_DIR = BASE_DIR / "data" / "processed"
+VECTORSTORE_DIR = BASE_DIR / "vectorstore"
+
+# Ollama (generation)
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+LLM_MODEL = os.getenv("LLM_MODEL", "healthcare-rag-llm")
+
+# Embeddings (Hugging Face, run locally via sentence-transformers)
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-base-en-v1.5")
+
+# Vector store
+CHROMA_COLLECTION = os.getenv("CHROMA_COLLECTION", "healthcare_docs")
+
+for _dir in (DATA_RAW_DIR, DATA_PROCESSED_DIR, VECTORSTORE_DIR):
+    _dir.mkdir(parents=True, exist_ok=True)

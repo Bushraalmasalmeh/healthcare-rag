@@ -1,0 +1,3 @@
+# Dependencies are declared in pyproject.toml.
+# Install PyTorch with CUDA FIRST (see README), then:  pip install -r requirements.txt
+-e .[dev]

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "healthcare-rag"
+version = "0.1.0"
+description = "Local RAG system for healthcare documents (Hugging Face models served by Ollama)"
+requires-python = ">=3.10"
+# PyTorch with CUDA is installed separately (see README) so pip does not pull the CPU build.
+dependencies = [
+    "sentence-transformers>=3.0",
+    "chromadb>=0.5",
+    "ollama>=0.4",
+    "pypdf>=5.0",
+    "python-docx>=1.1",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "streamlit>=1.40",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

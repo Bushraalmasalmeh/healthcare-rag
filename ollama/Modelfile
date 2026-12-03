@@ -1,0 +1,11 @@
+# Custom Ollama model for the healthcare RAG system.
+# Base: Qwen2.5-3B-Instruct (4-bit GGUF) pulled directly from Hugging Face.
+# Build with:  ollama create healthcare-rag-llm -f ollama/Modelfile
+FROM hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M
+
+# Low temperature = factual, repeatable answers (important in healthcare).
+PARAMETER temperature 0.1
+PARAMETER top_p 0.9
+# 8k tokens of context: enough for the question + ~6-8 retrieved chunks, fits in 6 GB VRAM.
+PARAMETER num_ctx 8192
+PARAMETER repeat_penalty 1.1
