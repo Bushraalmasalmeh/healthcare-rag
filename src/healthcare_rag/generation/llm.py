@@ -23,7 +23,9 @@ class OllamaChatModel:
         self.client = ollama.Client(host=host)
         self.model_name = model_name
         self.keep_alive = keep_alive
-        self.options = {"temperature": temperature, "num_ctx": num_ctx, "num_predict": max_tokens}
+        # fixed seed: the same question with the same sources gives the same answer (reproducible evaluation)
+        self.options = {"temperature": temperature, "num_ctx": num_ctx, "num_predict": max_tokens,
+                        "seed": config.LLM_SEED}
 
     def stream(self, messages: list[dict]) -> Iterator[str]:
         for part in self.client.chat(model=self.model_name, messages=messages, stream=True,

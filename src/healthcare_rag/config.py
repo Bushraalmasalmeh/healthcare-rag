@@ -22,6 +22,7 @@ LLM_MODEL = os.getenv("LLM_MODEL", "healthcare-rag-llm")
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.1"))
 LLM_NUM_CTX = int(os.getenv("LLM_NUM_CTX", "8192"))
 LLM_MAX_ANSWER_TOKENS = int(os.getenv("LLM_MAX_ANSWER_TOKENS", "512"))
+LLM_SEED = int(os.getenv("LLM_SEED", "42"))
 # Keep the model in GPU memory between questions (first load takes over a minute)
 LLM_KEEP_ALIVE = os.getenv("LLM_KEEP_ALIVE", "30m")
 
@@ -46,6 +47,9 @@ RETRIEVAL_TOP_K = int(os.getenv("RETRIEVAL_TOP_K", "5"))
 RETRIEVAL_CANDIDATE_K = int(os.getenv("RETRIEVAL_CANDIDATE_K", "20"))
 RERANK_MIN_SCORE = float(os.getenv("RERANK_MIN_SCORE", "0.1"))   # re-ranker relevance, 0..1
 DENSE_MIN_SCORE = float(os.getenv("DENSE_MIN_SCORE", "0.5"))     # cosine similarity, used without re-ranker
+# Evaluation: a larger local model judges whether answers are supported by their sources
+JUDGE_MODEL = os.getenv("JUDGE_MODEL", "qwen2.5:7b")
+
 # Answers whose best cited source scores below this get a "low confidence, verify" warning
 LOW_CONFIDENCE_SCORE = float(os.getenv("LOW_CONFIDENCE_SCORE", "0.3"))
 

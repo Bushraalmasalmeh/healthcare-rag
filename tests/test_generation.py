@@ -95,6 +95,19 @@ def test_check_citations_helpers():
     assert text == "DASH is a plan [1]."
 
 
+def test_numbers_not_in_sources_are_flagged():
+    from healthcare_rag.generation.answerer import unsupported_numbers
+    # the real evaluation failure: source says 150, model answered 170
+    assert unsupported_numbers("170 minutes [1]", ["المشي مفيد لمدة 150 دقيقة في الأسبوع"]) == ["170"]
+    assert unsupported_numbers("2,300 mg [1] or ١٥٠٠ mg", ["2300 milligrams or 1,500 mg"]) == []
+    assert unsupported_numbers("below 140/90 [2]", ["goal is below 140/90"]) == []
+
+    answer = RAGAnswerer(FakeRetriever(SOURCES), FakeLLM("Sodium is limited to 3,000 mg [1].")).answer("q")
+    assert any("3000" in w for w in answer.warnings)
+    ok = RAGAnswerer(FakeRetriever(SOURCES), FakeLLM("Sodium is limited to 2,300 mg [1].")).answer("q")
+    assert not any("numbers" in w for w in ok.warnings)
+
+
 def test_low_confidence_warning_for_weak_sources():
     weak = [chunk(1, "DASH menu with 2,300 mg of sodium.")]
     weak[0].rerank_score = 0.16
@@ -113,7 +126,11 @@ def test_question_language_and_refusal_helpers():
 def test_detect_emergency_en_ar_and_no_false_alarms():
     for q in ["I have chest pain", "my face is drooping and slurred speech", "I want to kill myself",
               "BP 185/125 now", "أشعر بضيق في التنفس", "عندي نزيف شديد", "أفكر في الانتحار",
-              "عندي ألم في الصدر", "الم بالصدر", "وجع في الصدر"]:
+              "عندي ألم في الصدر", "الم بالصدر", "وجع في الصدر",
+              # phrasings missed in the first evaluation run (words between the key terms)
+              "عندي ضيق شديد في التنفس", "I took too many of my blood pressure pills.",
+              "my chest is really hurting", "I can't really breathe", "عندي ألم شديد في الصدر",
+              "أخذت حبوب الضغط كثيرة"]:
         assert detect_emergency(q), q
     for q in ["What is the DASH plan?", "Is 120/80 normal?", "ما هو ضغط الدم الطبيعي؟", "كم سم طول الطفل؟"]:
         assert not detect_emergency(q), q

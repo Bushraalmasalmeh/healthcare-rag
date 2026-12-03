@@ -174,4 +174,31 @@ Typical speed on an RTX 4050: ~1.2 s retrieval + 2–6 s generation once models 
 
 Known limitation: with a 3B model, answers built from a single weakly matching source in
 another language can be imprecise (e.g. "salt" instead of "sodium"). These answers carry a
-low-confidence warning; evaluation measures how often this happens.
+low-confidence warning, and any number in an answer that does not appear in its sources is
+flagged.
+
+## Evaluation
+```powershell
+python scripts/evaluate.py               # ~7 min on an RTX 4050
+python scripts/evaluate.py --skip-judge  # without the faithfulness judge
+```
+36 questions in [evaluation/questions.jsonl](evaluation/questions.jsonl): 25 answerable
+(English, Arabic and cross-language), 7 the documents don't cover, 4 emergencies. A larger
+local model (`qwen2.5:7b`) checks every answer sentence against its cited sources.
+Full report: [evaluation/results/report.md](evaluation/results/report.md).
+
+| Metric | Result |
+|---|---|
+| Correct source retrieved (top 5) | 100% (always ranked first) |
+| Answerable questions answered | 100% |
+| Key facts present in the answer | 91% |
+| Answer sentences supported by sources (judge) | 92% (English 93%, Arabic 91%) |
+| Answer in the question's language | 100% |
+| Off-topic questions answered "I don't know" | 100% |
+| Emergencies detected / false alarms | 100% / 0% |
+| Time per question | 3.0 s mean |
+
+Remaining errors all come from garbled or cross-language sources, e.g. "170 minutes" where the
+Arabic PDF says 150 (the number check now flags this in the app). The question set is small and
+was written from the documents, so treat these numbers as optimistic; add real user questions
+to `questions.jsonl` and re-run after any change.

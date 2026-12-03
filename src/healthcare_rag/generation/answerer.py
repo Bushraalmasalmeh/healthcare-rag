@@ -20,6 +20,19 @@ BRACKETED_TEXT_RE = re.compile(r"\[([^\[\]0-9٠-٩][^\[\]]*)\]")
 ARABIC_INDIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 CJK_RE = re.compile(r"[぀-ヿ㐀-鿿가-힯]")   # small multilingual models can drift into these
 REFUSAL_MARKERS = ("i don't know", "i do not know", "لا أعرف", "لا اعرف")
+NUMBER_RE = re.compile(r"\d+(?:[.,/]\d+)*")
+
+
+def _numbers(text: str) -> set[str]:
+    """Numbers in a text, normalized: Arabic-Indic digits -> ASCII, thousands commas removed."""
+    text = CITATION_RE.sub(" ", text.translate(ARABIC_INDIC_DIGITS))
+    return {re.sub(r"(?<=\d),(?=\d{3})", "", n) for n in NUMBER_RE.findall(text)}
+
+
+def unsupported_numbers(answer_text: str, source_texts: list[str]) -> list[str]:
+    """Numbers stated in the answer that appear in none of the sources (e.g. '170' when the source says 150)."""
+    available = set().union(*(_numbers(t) for t in source_texts)) if source_texts else set()
+    return sorted(n for n in _numbers(answer_text) if n not in available)
 
 
 @dataclass
@@ -129,6 +142,11 @@ class RAGAnswerer:
         elif max(sources[n - 1].score for n in cited) < config.LOW_CONFIDENCE_SCORE:
             warnings.append("Low confidence: the cited sources only weakly match the question; "
                             "check the answer against them.")
+        if not refused:
+            missing = unsupported_numbers(text, [c.text for c in sources])
+            if missing:
+                warnings.append(f"These numbers do not appear in the sources: {', '.join(missing)}. "
+                                "Check them before relying on the answer.")
         if language == "ar" and count_arabic(text) < len(text) * 0.3:
             warnings.append("The question was in Arabic but the answer is mostly not Arabic.")
         if CJK_RE.search(text):
