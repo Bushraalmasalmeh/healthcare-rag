@@ -107,8 +107,6 @@ chunks cite one or two pages. All settings can be changed in `.env`.
 ## Building the search index
 ```powershell
 python scripts/build_index.py      # embed chunks with bge-m3 and store them in ChromaDB
-python scripts/search.py "What is the DASH eating plan?"
-python scripts/search.py "ما هو ضغط الدم الطبيعي؟" --language ar
 ```
 - Each chunk is embedded as `title + text` with **bge-m3** (fp16 on GPU, normalized vectors),
   so an Arabic question can find English passages and vice versa.
@@ -118,3 +116,20 @@ python scripts/search.py "ما هو ضغط الدم الطبيعي؟" --language
   embedding model built it and refuses to search with a different one.
 - Privacy: Chroma telemetry is off, and after setup `HF_HUB_OFFLINE=1` stops Hugging Face
   network calls, so documents and questions never leave the machine.
+
+## Retrieval
+```powershell
+python scripts/search.py "What is the DASH eating plan?"
+python scripts/search.py "ما هو ضغط الدم الطبيعي؟" --language ar
+python scripts/search.py "How do I treat a broken arm?" --show-rejected
+```
+1. **Vector search** finds the 20 most similar chunks (fast, works across Arabic/English).
+2. **Re-ranking** with `BAAI/bge-reranker-v2-m3` (multilingual cross-encoder) reads the question
+   and each passage together and scores relevance from 0 to 1.
+3. **Cut-off:** only chunks scoring at least `RERANK_MIN_SCORE` (0.1) are kept, top 5 at most.
+   If none pass, the assistant answers "I don't know" instead of guessing.
+
+On sample questions, relevant passages scored 0.16 to 0.99 and off-topic questions
+(broken arm, antibiotic dose, migraine) scored 0.001 or lower, while plain vector similarity left
+only a small gap (0.52 vs 0.47). Optional filters: `--language ar|en`. `--no-rerank` falls back to
+vector search with a cosine cut-off of 0.5.

@@ -33,6 +33,15 @@ CHUNK_OVERLAP_TOKENS = int(os.getenv("CHUNK_OVERLAP_TOKENS", "50"))
 CHUNK_MIN_TOKENS = int(os.getenv("CHUNK_MIN_TOKENS", "60"))
 CHUNKS_PATH = DATA_PROCESSED_DIR / "chunks.jsonl"
 
+# Retrieval: dense search for RETRIEVAL_CANDIDATE_K chunks -> re-rank -> keep RETRIEVAL_TOP_K
+# that score at least the minimum. Nothing above the minimum => the assistant says "I don't know".
+RERANKER_MODEL = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
+USE_RERANKER = os.getenv("USE_RERANKER", "true").lower() in ("1", "true", "yes")
+RETRIEVAL_TOP_K = int(os.getenv("RETRIEVAL_TOP_K", "5"))
+RETRIEVAL_CANDIDATE_K = int(os.getenv("RETRIEVAL_CANDIDATE_K", "20"))
+RERANK_MIN_SCORE = float(os.getenv("RERANK_MIN_SCORE", "0.1"))   # re-ranker relevance, 0..1
+DENSE_MIN_SCORE = float(os.getenv("DENSE_MIN_SCORE", "0.5"))     # cosine similarity, used without re-ranker
+
 # Vector store
 CHROMA_COLLECTION = os.getenv("CHROMA_COLLECTION", "healthcare_docs")
 

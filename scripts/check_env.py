@@ -92,6 +92,20 @@ def _embeddings():
             f"AR->EN related {cross:.2f} > unrelated {cross_unrelated:.2f}")
 
 
+@check("Re-ranker (Hugging Face)")
+def _reranker():
+    if not config.USE_RERANKER:
+        return "disabled (USE_RERANKER=false)"
+    from healthcare_rag.retrieval import CrossEncoderReranker
+    reranker = CrossEncoderReranker(config.RERANKER_MODEL)
+    relevant, unrelated = reranker.score("ما هو داء السكري؟", [
+        "Diabetes is a disease in which blood sugar levels are too high.",
+        "The DASH menu includes walnuts and kidney beans.",
+    ])
+    assert relevant > 0.5 > unrelated, "re-ranker scores look wrong"
+    return f"{config.RERANKER_MODEL} on {reranker.device}, AR question: relevant {relevant:.3f} > unrelated {unrelated:.3f}"
+
+
 @check("ChromaDB read/write")
 def _chroma():
     import chromadb
