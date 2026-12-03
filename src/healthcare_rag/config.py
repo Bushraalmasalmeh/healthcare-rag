@@ -23,6 +23,9 @@ LLM_MODEL = os.getenv("LLM_MODEL", "healthcare-rag-llm")
 # Embeddings (Hugging Face, run locally via sentence-transformers)
 # bge-m3: multilingual (Arabic + English), cross-lingual retrieval, 1024-dim, MIT license
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
+EMBEDDING_BATCH_SIZE = int(os.getenv("EMBEDDING_BATCH_SIZE", "16"))
+# Chunks are <= ~350 tokens incl. title; 512 keeps GPU memory low (bge-m3 supports up to 8192)
+EMBEDDING_MAX_SEQ_LENGTH = int(os.getenv("EMBEDDING_MAX_SEQ_LENGTH", "512"))
 
 # Chunking (sizes in bge-m3 tokens; Arabic averages ~3.3 chars/token, English ~4.0)
 CHUNK_MAX_TOKENS = int(os.getenv("CHUNK_MAX_TOKENS", "300"))

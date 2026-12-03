@@ -103,3 +103,18 @@ Sizes are counted with the bge-m3 tokenizer, because Arabic uses more tokens tha
 for the same text (~3.3 vs ~4.0 characters per token). Chunks are built from whole sentences
 and bullets, start fresh at headings, and break at page boundaries once half full, so most
 chunks cite one or two pages. All settings can be changed in `.env`.
+
+## Building the search index
+```powershell
+python scripts/build_index.py      # embed chunks with bge-m3 and store them in ChromaDB
+python scripts/search.py "What is the DASH eating plan?"
+python scripts/search.py "ما هو ضغط الدم الطبيعي؟" --language ar
+```
+- Each chunk is embedded as `title + text` with **bge-m3** (fp16 on GPU, normalized vectors),
+  so an Arabic question can find English passages and vice versa.
+- Vectors are stored in **ChromaDB** (`vectorstore/`, cosine distance) with source, page range
+  and language as metadata for citations and filtering.
+- The index is rebuilt from scratch each run (seconds for this corpus). It records which
+  embedding model built it and refuses to search with a different one.
+- Privacy: Chroma telemetry is off, and after setup `HF_HUB_OFFLINE=1` stops Hugging Face
+  network calls, so documents and questions never leave the machine.

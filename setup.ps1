@@ -47,7 +47,13 @@ Write-Step "Pulling LLM from Hugging Face into Ollama ($BaseModel)"
 Invoke-Native ollama @("pull", $BaseModel)
 Invoke-Native ollama @("create", $CustomModel, "-f", "ollama/Modelfile")
 
-Write-Step "Running environment check"
+Write-Step "Running environment check (downloads the embedding model on first run)"
 Invoke-Native $VenvPython @("scripts/check_env.py")
+
+Write-Step "Switching Hugging Face to offline mode (models are cached now)"
+if (-not (Select-String -Path ".env" -Pattern "^HF_HUB_OFFLINE=" -Quiet)) {
+    Add-Content -Path ".env" -Value "HF_HUB_OFFLINE=1" -Encoding utf8
+    Write-Host "Added HF_HUB_OFFLINE=1 to .env (no calls to huggingface.co at runtime)"
+}
 
 Write-Host "`nSetup complete. Activate the environment with:  .\.venv\Scripts\Activate.ps1" -ForegroundColor Green
