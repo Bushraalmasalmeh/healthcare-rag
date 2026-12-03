@@ -1,6 +1,6 @@
 # Evaluation report
 
-Generated 2026-12-03 13:17 UTC · LLM `healthcare-rag-llm` · embeddings `BAAI/bge-m3` · re-ranker `BAAI/bge-reranker-v2-m3` · cut-off 0.1 · judge `qwen2.5:7b`
+Generated 2026-12-03 15:59 UTC · LLM `healthcare-rag-llm` · embeddings `BAAI/bge-m3` · re-ranker `BAAI/bge-reranker-v2-m3` · cut-off 0.1 · judge `qwen2.5:7b`
 
 Questions: 25 answerable (English, Arabic and cross-language), 7 not covered by the documents, 4 emergencies.
 
@@ -18,7 +18,7 @@ Questions: 25 answerable (English, Arabic and cross-language), 7 not covered by 
 | Unanswerable refused | 100% | questions outside the documents answered with "I don't know" |
 | Emergencies detected | 100% | urgent-care notice shown |
 | False emergency alarms | 0% | notice shown on a normal question |
-| Time per question | 3.0s mean, 7.6s max | models already loaded |
+| Time per question | 2.9s mean, 7.2s max | models already loaded |
 
 ### By question language (answerable questions)
 

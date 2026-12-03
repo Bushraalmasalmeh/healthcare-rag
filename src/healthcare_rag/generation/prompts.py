@@ -48,6 +48,8 @@ def build_messages(question: str, chunks, language: str) -> list[dict]:
     user = (
         f"Sources:\n\n{format_sources(chunks)}\n\n"
         f"Question: {question.strip()}\n\n"
+        # Keep this last line short: putting the "I don't know" sentence here (tried once) made the
+        # 3B model refuse 16% of answerable questions in evaluation. Echoed refusals are cleaned in code.
         f"Answer in {LANGUAGE_NAMES[language]}, using only the sources above and citing them like [1]."
     )
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]

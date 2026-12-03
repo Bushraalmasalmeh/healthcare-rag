@@ -121,6 +121,9 @@ def test_question_language_and_refusal_helpers():
     assert is_refusal("I don't know based on the available documents.")
     assert is_refusal("لا أعرف الإجابة بناءً على المستندات المتاحة.")
     assert not is_refusal("DASH limits sodium [1].")
+    assert is_refusal("[2] I don't know based on the available documents.")
+    # real answer that wrongly appends the refusal sentence: must NOT be treated as a refusal
+    assert not is_refusal("الضغط الطبيعي أقل من 120/80 [1]. English: I don't know based on the available documents.")
 
 
 def test_detect_emergency_en_ar_and_no_false_alarms():
@@ -141,3 +144,20 @@ def test_build_messages_contains_rules_and_language():
     assert "ONLY" in messages[0]["content"] and "sodium is not the same as salt" in messages[0]["content"]
     assert messages[1]["content"].endswith("citing them like [1].")
     assert "Answer in Arabic" in messages[1]["content"]
+
+
+def test_echoed_refusal_removed_from_real_answers():
+    from healthcare_rag.generation.answerer import strip_echoed_refusal
+    # real outputs seen in the UI and in evaluation
+    assert strip_echoed_refusal(
+        "الضغط الطبيعي أقل من 120/80 [1]. English: I don't know based on the available documents. "
+        "Arabic: لا أعرف الإجابة بناءً على المستندات المتاحة.") == "الضغط الطبيعي أقل من 120/80 [1]."
+    assert strip_echoed_refusal(
+        "The goal is below 140/90 [1]. I don't know based on the available documents.") == \
+        "The goal is below 140/90 [1]."
+    assert strip_echoed_refusal("Below 7 [1].") == "Below 7 [1]."
+
+    answer = RAGAnswerer(FakeRetriever(SOURCES), FakeLLM(
+        "DASH limits sodium to 2,300 mg [1]. I don't know based on the available documents.")).answer("q")
+    assert not answer.refused and answer.cited == [1]
+    assert "don't know" not in answer.text

@@ -10,6 +10,13 @@ headless = true
 # Largest document that can be uploaded in the chat, in MB
 maxUploadSize = 50
 
+[client]
+# hide the Deploy button and developer menu
+toolbarMode = "minimal"
+
 [theme]
 base = "light"
-primaryColor = "#0F766E"
+primaryColor = "#00594F"
+backgroundColor = "#FBFCFA"
+secondaryBackgroundColor = "#EEF3F1"
+textColor = "#1C2B2A"

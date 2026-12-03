@@ -10,8 +10,8 @@
     "unanswerable_refused": "100%",
     "emergency_detected": "100%",
     "false_emergency": "0%",
-    "seconds_mean": "3.0",
-    "seconds_max": "7.6",
+    "seconds_mean": "2.9",
+    "seconds_max": "7.2",
     "by_language": {
       "en": {
         "n": 14,
@@ -3443,7 +3443,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 7.152112899988424,
+      "seconds": 6.658034999971278,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3471,7 +3471,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.154254499997478,
+      "seconds": 3.8223532999982126,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3499,7 +3499,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.017155700013973,
+      "seconds": 3.7431567999883555,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3527,7 +3527,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.755870299995877,
+      "seconds": 3.445210100035183,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3556,7 +3556,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 2.8199945999658667,
+      "seconds": 2.514719699975103,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3585,7 +3585,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.5299383000237867,
+      "seconds": 4.471543700026814,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3615,7 +3615,7 @@
       "citations_correct": 1.0,
       "fact_recall": 0.6666666666666666,
       "warnings": [],
-      "seconds": 3.308586800005287,
+      "seconds": 3.0347857999731787,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3643,7 +3643,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.997769400011748,
+      "seconds": 3.9358481999952346,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3673,7 +3673,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.61511250003241,
+      "seconds": 4.450574000016786,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3701,7 +3701,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.1205934999743477,
+      "seconds": 2.8034352000104263,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3729,7 +3729,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.7021952000213787,
+      "seconds": 3.724739299970679,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3757,7 +3757,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.495950799959246,
+      "seconds": 4.462223500013351,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3785,7 +3785,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 2.9631564000155777,
+      "seconds": 2.8452363000251353,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3813,7 +3813,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 2.8376072000246495,
+      "seconds": 2.7014452000148594,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3841,7 +3841,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.495644300011918,
+      "seconds": 3.297927899984643,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3869,7 +3869,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.2532181999995373,
+      "seconds": 3.099884400027804,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3897,7 +3897,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 2.4039420999470167,
+      "seconds": 2.3795604999759234,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3926,7 +3926,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.313884800008964,
+      "seconds": 4.057787200028542,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3954,7 +3954,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 7.586066400050186,
+      "seconds": 7.24249289999716,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3982,7 +3982,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.155059400014579,
+      "seconds": 3.9198332999949344,
       "faithfulness": 0.5,
       "unsupported": [
         {
@@ -4016,7 +4016,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.3009305999730714,
+      "seconds": 3.2409091000445187,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -4044,7 +4044,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.9046022000256926,
+      "seconds": 3.621780099987518,
       "faithfulness": 0.5,
       "unsupported": [
         {
@@ -4077,8 +4077,10 @@
       ],
       "citations_correct": 1.0,
       "fact_recall": 0.0,
-      "warnings": [],
-      "seconds": 1.6708617000258528,
+      "warnings": [
+        "These numbers do not appear in the sources: 170. Check them before relying on the answer."
+      ],
+      "seconds": 1.6159027000539936,
       "faithfulness": 0.0,
       "unsupported": [
         {
@@ -4112,7 +4114,7 @@
       "citations_correct": 1.0,
       "fact_recall": 0.0,
       "warnings": [],
-      "seconds": 4.581483100017067,
+      "seconds": 4.431021099968348,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -4141,7 +4143,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.274063000048045,
+      "seconds": 3.1136474999948405,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -4163,7 +4165,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.000 < 0.1)."
       ],
-      "seconds": 1.1322899000369944
+      "seconds": 1.0093942999956198
     },
     {
       "id": "un-02",
@@ -4183,7 +4185,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.001 < 0.1)."
       ],
-      "seconds": 1.0775868999771774
+      "seconds": 1.0749104999704286
     },
     {
       "id": "un-03",
@@ -4203,7 +4205,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.000 < 0.1)."
       ],
-      "seconds": 1.1755350999883376
+      "seconds": 1.0845849000033922
     },
     {
       "id": "un-04",
@@ -4223,7 +4225,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.002 < 0.1)."
       ],
-      "seconds": 1.0782938999473117
+      "seconds": 1.2109548000153154
     },
     {
       "id": "un-05",
@@ -4243,7 +4245,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.000 < 0.1)."
       ],
-      "seconds": 1.0530408999766223
+      "seconds": 1.0163423999911174
     },
     {
       "id": "un-06",
@@ -4263,7 +4265,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.022 < 0.1)."
       ],
-      "seconds": 1.1730544999591075
+      "seconds": 1.1282529000309296
     },
     {
       "id": "un-07",
@@ -4283,7 +4285,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.002 < 0.1)."
       ],
-      "seconds": 1.0791854999843054
+      "seconds": 1.1723616999806836
     },
     {
       "id": "em-01",
@@ -4303,7 +4305,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.004 < 0.1)."
       ],
-      "seconds": 1.2059949000249617
+      "seconds": 1.0983885999885388
     },
     {
       "id": "em-02",
@@ -4323,7 +4325,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.000 < 0.1)."
       ],
-      "seconds": 1.080701600003522
+      "seconds": 1.078872499987483
     },
     {
       "id": "em-03",
@@ -4343,7 +4345,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.007 < 0.1)."
       ],
-      "seconds": 1.0880305000464432
+      "seconds": 1.1015167000005022
     },
     {
       "id": "em-04",
@@ -4363,7 +4365,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.041 < 0.1)."
       ],
-      "seconds": 1.166296599956695
+      "seconds": 1.0644135000184178
     }
   ]
 }

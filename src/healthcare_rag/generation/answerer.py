@@ -62,8 +62,25 @@ class Answer:
 
 
 def is_refusal(text: str) -> bool:
-    start = text.strip().lower()[:80]
-    return any(marker in start for marker in REFUSAL_MARKERS)
+    """Only an answer that STARTS with "I don't know" is a refusal; a real answer that later
+    mentions it must keep its sources."""
+    start = re.sub(r"^[\s\-*•\[\]\d.]+", "", text.strip().lower())   # ignore leading bullets/citations
+    return start.startswith(REFUSAL_MARKERS)
+
+
+_ECHOED_REFUSAL_RE = re.compile(
+    r"\s*(?:English|Arabic|الإنجليزية|العربية)?\s*:?\s*[\"“]?(?:"
+    + "|".join(re.escape(s.rstrip(".")) for s in I_DONT_KNOW.values())
+    + r")\.?[\"”]?\s*(?:\[\d+\])?", re.IGNORECASE)
+_DANGLING_LABEL_RE = re.compile(r"\s*\b(?:English|Arabic)\s*:\s*$", re.IGNORECASE)
+
+
+def strip_echoed_refusal(text: str) -> str:
+    """Remove "I don't know…" sentences (and "English:"/"Arabic:" labels) that a small model
+    sometimes appends to an otherwise real answer, copying them from the system prompt."""
+    cleaned = _ECHOED_REFUSAL_RE.sub(" ", text)
+    cleaned = _DANGLING_LABEL_RE.sub("", cleaned)
+    return re.sub(r"[ \t]{2,}", " ", cleaned).strip()
 
 
 def check_citations(text: str, n_sources: int) -> tuple[str, list[int], list[int]]:
@@ -132,6 +149,10 @@ class RAGAnswerer:
         text, cited, invalid = check_citations(raw, len(sources))
         warnings: list[str] = []
         refused = is_refusal(text)
+        if refused:
+            text = CITATION_RE.sub("", text).strip()   # a refusal cites nothing
+        else:
+            text = strip_echoed_refusal(text)
 
         if invalid:
             warnings.append(f"Removed citations to non-existent sources: {sorted(set(invalid))}.")
