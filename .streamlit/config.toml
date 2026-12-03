@@ -1,0 +1,13 @@
+# Privacy: health questions stay on this machine.
+[browser]
+gatherUsageStats = false
+
+[server]
+# Only reachable from this computer. Change to 0.0.0.0 deliberately if others on the network need access.
+address = "localhost"
+port = 8501
+headless = true
+
+[theme]
+base = "light"
+primaryColor = "#0F766E"

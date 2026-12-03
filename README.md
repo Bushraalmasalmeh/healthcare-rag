@@ -22,6 +22,8 @@ AI Model/
 ├── requirements.txt          # installs the package (-e .[dev])
 ├── .env.example              # copy to .env to override settings
 ├── setup.bat / setup.ps1     # one-click setup (Windows)
+├── run.bat                   # one-click start: builds index if needed, opens the chat
+├── .streamlit/config.toml    # local-only server, no usage statistics
 ├── ollama/
 │   └── Modelfile             # custom Ollama model (temperature, context size)
 ├── src/healthcare_rag/       # the application package
@@ -32,7 +34,7 @@ AI Model/
 │   ├── retrieval/            # Step 6  retriever / re-ranker
 │   ├── generation/           # Step 7  prompt + Ollama answer
 │   └── api/                  # Step 9  FastAPI app
-├── ui/                       # Step 9  Streamlit chat interface
+├── ui/app.py                 # Streamlit chat interface
 ├── evaluation/               # Step 8  test questions + metrics
 ├── scripts/
 │   └── check_env.py          # environment smoke test
@@ -46,9 +48,23 @@ AI Model/
 ## Quick start (Windows)
 Prerequisites: [Python 3.10+](https://www.python.org/downloads/) and [Ollama](https://ollama.com/download).
 
-**Double-click `setup.bat`** — it creates the virtual environment, installs everything
-(CUDA PyTorch if an NVIDIA GPU is present), pulls the model from Hugging Face into Ollama,
-and runs the environment check.
+1. **Double-click `setup.bat`**: creates the virtual environment, installs everything
+   (CUDA PyTorch if an NVIDIA GPU is present), pulls the model from Hugging Face into Ollama,
+   and runs the environment check.
+2. Put your PDF/DOCX/TXT documents (Arabic or English) in `data/raw/`.
+3. **Double-click `run.bat`**: builds the search index on first run and opens the chat at
+   http://localhost:8501.
+
+## Chat interface
+A Streamlit chat (`ui/app.py`) that streams answers and shows:
+- numbered sources you can expand (file and page), plus optional retrieval details
+  (re-ranker scores, what passed the cut-off, timings);
+- urgent-care notices, low-confidence and language warnings, and the medical disclaimer;
+- Arabic right-to-left automatically, per paragraph, next to English;
+- a source-language filter and example questions.
+
+It listens on `localhost` only and Streamlit usage statistics are off (`.streamlit/config.toml`).
+Start it manually with `streamlit run ui/app.py`.
 
 ## Manual setup (PowerShell)
 ```powershell
