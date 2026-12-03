@@ -1,0 +1,137 @@
+"""Retrieval-augmented answering: retrieve -> prompt -> LLM -> check citations and language."""
+from __future__ import annotations
+
+import re
+import time
+from dataclasses import dataclass, field
+from typing import Callable
+
+from healthcare_rag import config
+from healthcare_rag.ingestion.arabic import count_arabic
+from healthcare_rag.retrieval import RetrievalResult, RetrievedChunk, Retriever
+
+from .llm import ChatModel
+from .prompts import DISCLAIMER, I_DONT_KNOW, build_messages, question_language
+from .safety import EMERGENCY_NOTICE, detect_emergency
+
+CITATION_RE = re.compile(r"\[\s*([0-9٠-٩]+)\s*\]")
+# Small models sometimes wrap whole sentences in [...] by imitating the citation style
+BRACKETED_TEXT_RE = re.compile(r"\[([^\[\]0-9٠-٩][^\[\]]*)\]")
+ARABIC_INDIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+CJK_RE = re.compile(r"[぀-ヿ㐀-鿿가-힯]")   # small multilingual models can drift into these
+REFUSAL_MARKERS = ("i don't know", "i do not know", "لا أعرف", "لا اعرف")
+
+
+@dataclass
+class Answer:
+    question: str
+    language: str
+    text: str
+    sources: list[RetrievedChunk]        # numbered sources shown to the model: [1] = sources[0]
+    cited: list[int]                     # valid source numbers the answer cites (1-based)
+    refused: bool                        # True when the assistant said it doesn't know
+    retrieval: RetrievalResult
+    warnings: list[str] = field(default_factory=list)
+    timings: dict[str, float] = field(default_factory=dict)
+    emergency: bool = False              # question matched an emergency pattern
+
+    @property
+    def safety_notice(self) -> str | None:
+        return EMERGENCY_NOTICE[self.language] if self.emergency else None
+
+    @property
+    def disclaimer(self) -> str:
+        return DISCLAIMER[self.language]
+
+    @property
+    def cited_sources(self) -> list[tuple[int, RetrievedChunk]]:
+        return [(n, self.sources[n - 1]) for n in self.cited]
+
+
+def is_refusal(text: str) -> bool:
+    start = text.strip().lower()[:80]
+    return any(marker in start for marker in REFUSAL_MARKERS)
+
+
+def check_citations(text: str, n_sources: int) -> tuple[str, list[int], list[int]]:
+    """Return (text without invalid markers, valid cited numbers in order, invalid numbers)."""
+    valid, invalid = [], []
+
+    def replace(match: re.Match) -> str:
+        number = int(match.group(1).translate(ARABIC_INDIC_DIGITS))
+        if 1 <= number <= n_sources:
+            if number not in valid:
+                valid.append(number)
+            return f"[{number}]"
+        invalid.append(number)
+        return ""
+
+    cleaned = BRACKETED_TEXT_RE.sub(r"\1", text)
+    cleaned = CITATION_RE.sub(replace, cleaned)
+    return re.sub(r"[ \t]{2,}", " ", cleaned).strip(), valid, invalid
+
+
+class RAGAnswerer:
+    def __init__(self, retriever: Retriever, llm: ChatModel):
+        self.retriever = retriever
+        self.llm = llm
+
+    def answer(self, question: str, language_filter: str | None = None,
+               on_token: Callable[[str], None] | None = None) -> Answer:
+        """Answer a question. on_token receives the answer text as it streams (for UIs).
+
+        If the question looks like an emergency, Answer.emergency is True and the urgent-care
+        notice (Answer.safety_notice) is streamed first. Answer.text holds only the answer.
+        """
+        start = time.perf_counter()
+        language = question_language(question)
+        emergency = detect_emergency(question)
+        if emergency and on_token:
+            on_token(EMERGENCY_NOTICE[language] + "\n\n")
+        retrieval = self.retriever.retrieve(question, language=language_filter)
+        retrieved_at = time.perf_counter()
+        timings = {"retrieval_s": retrieved_at - start}
+
+        if not retrieval.found:
+            # Nothing relevant: refuse without calling the LLM, so it cannot invent an answer.
+            text = I_DONT_KNOW[language]
+            if on_token:
+                on_token(text)
+            best = f"{retrieval.best_score:.3f}" if retrieval.best_score is not None else "n/a"
+            timings["total_s"] = time.perf_counter() - start
+            return Answer(question, language, text, [], [], True, retrieval,
+                          [f"No passage passed the relevance cut-off (best {best} < {retrieval.min_score})."],
+                          timings, emergency)
+
+        pieces: list[str] = []
+        for piece in self.llm.stream(build_messages(question, retrieval.chunks, language)):
+            pieces.append(piece)
+            if on_token:
+                on_token(piece)
+        timings["generation_s"] = time.perf_counter() - retrieved_at
+        timings["total_s"] = time.perf_counter() - start
+
+        return self._finalize(question, language, "".join(pieces), retrieval, timings, emergency)
+
+    def _finalize(self, question: str, language: str, raw: str, retrieval: RetrievalResult,
+                  timings: dict[str, float], emergency: bool = False) -> Answer:
+        sources = retrieval.chunks
+        text, cited, invalid = check_citations(raw, len(sources))
+        warnings: list[str] = []
+        refused = is_refusal(text)
+
+        if invalid:
+            warnings.append(f"Removed citations to non-existent sources: {sorted(set(invalid))}.")
+        if refused:
+            cited = []
+        elif not cited:
+            warnings.append("The answer cites no sources; check it against the sources before relying on it.")
+        elif max(sources[n - 1].score for n in cited) < config.LOW_CONFIDENCE_SCORE:
+            warnings.append("Low confidence: the cited sources only weakly match the question; "
+                            "check the answer against them.")
+        if language == "ar" and count_arabic(text) < len(text) * 0.3:
+            warnings.append("The question was in Arabic but the answer is mostly not Arabic.")
+        if CJK_RE.search(text):
+            warnings.append("The answer contains unexpected Chinese/Japanese/Korean characters.")
+
+        return Answer(question, language, text, sources, cited, refused, retrieval, warnings, timings, emergency)

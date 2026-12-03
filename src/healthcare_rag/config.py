@@ -19,6 +19,11 @@ VECTORSTORE_DIR = BASE_DIR / "vectorstore"
 # Ollama (generation)
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 LLM_MODEL = os.getenv("LLM_MODEL", "healthcare-rag-llm")
+LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.1"))
+LLM_NUM_CTX = int(os.getenv("LLM_NUM_CTX", "8192"))
+LLM_MAX_ANSWER_TOKENS = int(os.getenv("LLM_MAX_ANSWER_TOKENS", "512"))
+# Keep the model in GPU memory between questions (first load takes over a minute)
+LLM_KEEP_ALIVE = os.getenv("LLM_KEEP_ALIVE", "30m")
 
 # Embeddings (Hugging Face, run locally via sentence-transformers)
 # bge-m3: multilingual (Arabic + English), cross-lingual retrieval, 1024-dim, MIT license
@@ -41,6 +46,8 @@ RETRIEVAL_TOP_K = int(os.getenv("RETRIEVAL_TOP_K", "5"))
 RETRIEVAL_CANDIDATE_K = int(os.getenv("RETRIEVAL_CANDIDATE_K", "20"))
 RERANK_MIN_SCORE = float(os.getenv("RERANK_MIN_SCORE", "0.1"))   # re-ranker relevance, 0..1
 DENSE_MIN_SCORE = float(os.getenv("DENSE_MIN_SCORE", "0.5"))     # cosine similarity, used without re-ranker
+# Answers whose best cited source scores below this get a "low confidence, verify" warning
+LOW_CONFIDENCE_SCORE = float(os.getenv("LOW_CONFIDENCE_SCORE", "0.3"))
 
 # Vector store
 CHROMA_COLLECTION = os.getenv("CHROMA_COLLECTION", "healthcare_docs")
