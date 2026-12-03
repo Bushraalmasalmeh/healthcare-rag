@@ -24,6 +24,12 @@ LLM_MODEL = os.getenv("LLM_MODEL", "healthcare-rag-llm")
 # bge-m3: multilingual (Arabic + English), cross-lingual retrieval, 1024-dim, MIT license
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
 
+# Chunking (sizes in bge-m3 tokens; Arabic averages ~3.3 chars/token, English ~4.0)
+CHUNK_MAX_TOKENS = int(os.getenv("CHUNK_MAX_TOKENS", "300"))
+CHUNK_OVERLAP_TOKENS = int(os.getenv("CHUNK_OVERLAP_TOKENS", "50"))
+CHUNK_MIN_TOKENS = int(os.getenv("CHUNK_MIN_TOKENS", "60"))
+CHUNKS_PATH = DATA_PROCESSED_DIR / "chunks.jsonl"
+
 # Vector store
 CHROMA_COLLECTION = os.getenv("CHROMA_COLLECTION", "healthcare_docs")
 

@@ -85,3 +85,21 @@ Known limitations:
 - Tables are extracted cell by cell, one value per line.
 - Some Arabic PDFs with broken font encodings can still have imperfect word order near ligatures;
   these documents carry a warning in `manifest.json`.
+
+## Chunking
+```powershell
+python scripts/chunk.py            # add --show 2 to print sample chunks
+```
+Writes `data/processed/chunks.jsonl`: one chunk per line with its text, source file,
+page range (for citations) and language.
+
+| Setting | Default | Why |
+|---|---|---|
+| `CHUNK_MAX_TOKENS` | 300 | About one leaflet page; small, focused context suits a 3B model |
+| `CHUNK_OVERLAP_TOKENS` | 50 | Whole sentences repeated at chunk edges so facts aren't cut in half |
+| `CHUNK_MIN_TOKENS` | 60 | Tiny trailing chunks are merged into the previous one |
+
+Sizes are counted with the bge-m3 tokenizer, because Arabic uses more tokens than English
+for the same text (~3.3 vs ~4.0 characters per token). Chunks are built from whole sentences
+and bullets, start fresh at headings, and break at page boundaries once half full, so most
+chunks cite one or two pages. All settings can be changed in `.env`.
