@@ -12,6 +12,7 @@ import streamlit as st
 from healthcare_rag import config
 from healthcare_rag.generation import Answer, build_answerer
 from healthcare_rag.ingestion.arabic import count_arabic
+from healthcare_rag.knowledge_base import list_documents, rebuild_knowledge_base, save_upload
 
 st.set_page_config(page_title="Healthcare RAG Assistant", page_icon="🩺", layout="centered")
 
@@ -84,6 +85,49 @@ def render_answer(answer: Answer, show_details: bool) -> None:
     st.caption(answer.disclaimer)
 
 
+def knowledge_base_panel(answerer) -> None:
+    """Sidebar: documents currently loaded, plus uploading new ones (re-indexes automatically)."""
+    with st.sidebar:
+        st.divider()
+        st.subheader("📚 Knowledge base")
+
+        # results of the last upload, shown once after the page reloads
+        for kind, text in st.session_state.pop("upload_messages", []):
+            getattr(st, kind)(text)
+
+        documents = list_documents()
+        with st.expander(f"{len(documents)} documents loaded"):
+            for doc in documents:
+                st.markdown(f"**{doc['title']}**  \n`{doc['source']}` · {doc['language']} · {doc['pages']} pages")
+
+        st.session_state.setdefault("uploader_key", 0)
+        files = st.file_uploader("Add documents (PDF, DOCX, TXT, MD)", type=["pdf", "docx", "txt", "md"],
+                                 accept_multiple_files=True, key=f"uploader_{st.session_state.uploader_key}")
+        if files and st.button("Add to knowledge base", type="primary", use_container_width=True):
+            messages = []
+            with st.spinner("Checking the files…"):
+                results = [save_upload(f.name, f.getvalue()) for f in files]
+            added = [r for r in results if r.status == "added"]
+            for r in results:
+                if r.status == "added":
+                    messages.append(("success", f"Added **{r.filename}** ({r.message})"))
+                    messages += [("warning", f"{r.filename}: {w}") for w in r.warnings]
+                elif r.status == "duplicate":
+                    messages.append(("info", f"Skipped **{r.filename}**: {r.message}"))
+                else:
+                    messages.append(("error", f"Not added **{r.filename}**: {r.message}"))
+            if added:
+                with st.spinner(f"Updating the knowledge base with {len(added)} new document(s)…"):
+                    summary = rebuild_knowledge_base(answerer.retriever.embedder, answerer.retriever.store)
+                messages.append(("info", f"Knowledge base: {summary.documents} documents, {summary.chunks} "
+                                         f"passages (updated in {summary.seconds:.0f}s). You can ask about the new "
+                                         f"documents now."))
+            st.session_state.upload_messages = messages
+            st.session_state.uploader_key += 1      # clears the file picker
+            st.rerun()
+        st.caption("Files stay on this computer (data/raw). Scanned PDFs without text can't be read.")
+
+
 # ---- sidebar -----------------------------------------------------------------------------
 with st.sidebar:
     st.header("🩺 Healthcare RAG")
@@ -120,9 +164,11 @@ except Exception as exc:  # most likely Ollama not running or models missing
              "Check that Ollama is running and that setup.bat has completed.")
     st.stop()
 
+knowledge_base_panel(answerer)
+
 if answerer.retriever.store.count() == 0:
-    st.error("The document index is empty. Build it with:\n\n"
-             "`python scripts/ingest.py` → `python scripts/chunk.py` → `python scripts/build_index.py`")
+    st.info("The knowledge base is empty. Add documents with **Add documents** in the sidebar, "
+            "or put files in `data/raw` and run `python scripts/update_index.py`.")
     st.stop()
 
 if "messages" not in st.session_state:

@@ -15,12 +15,9 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist "vectorstore\chroma.sqlite3" (
-    echo Building the document index from data\raw ...
-    ".venv\Scripts\python.exe" scripts\ingest.py || goto :error
-    ".venv\Scripts\python.exe" scripts\chunk.py || goto :error
-    ".venv\Scripts\python.exe" scripts\build_index.py || goto :error
-)
+REM Rebuilds the index only when files in data\raw were added, removed or changed.
+echo Checking documents in data\raw ...
+".venv\Scripts\python.exe" scripts\update_index.py || goto :error
 
 echo Starting the chat at http://localhost:8501 ...
 start "" http://localhost:8501
@@ -28,6 +25,7 @@ start "" http://localhost:8501
 goto :eof
 
 :error
-echo Building the index failed. See the messages above.
+echo Building the knowledge base failed. See the messages above.
+echo (No documents yet? Put PDF/DOCX files in data\raw, or start anyway and use the upload button.)
 pause
 exit /b 1

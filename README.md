@@ -51,9 +51,21 @@ Prerequisites: [Python 3.10+](https://www.python.org/downloads/) and [Ollama](ht
 1. **Double-click `setup.bat`**: creates the virtual environment, installs everything
    (CUDA PyTorch if an NVIDIA GPU is present), pulls the model from Hugging Face into Ollama,
    and runs the environment check.
-2. Put your PDF/DOCX/TXT documents (Arabic or English) in `data/raw/`.
-3. **Double-click `run.bat`**: builds the search index on first run and opens the chat at
-   http://localhost:8501.
+2. Put your PDF/DOCX/TXT documents (Arabic or English) in `data/raw/`, or add them later with
+   the upload button in the chat.
+3. **Double-click `run.bat`**: updates the knowledge base if documents were added, removed or
+   changed, then opens the chat at http://localhost:8501.
+
+## Adding documents
+- **In the chat:** sidebar → *Knowledge base* → *Add documents* → **Add to knowledge base**.
+  Each file is checked first (scanned PDFs without text and unsupported types are refused,
+  duplicates are skipped), saved to `data/raw/`, and the knowledge base is updated in
+  seconds. The new document can be cited straight away. Up to 50 MB per file.
+- **By folder:** copy files into `data/raw/` and run `python scripts/update_index.py`
+  (or just start `run.bat`). It rebuilds only when something changed.
+
+Supported: text-based PDF, DOCX, TXT, MD (Arabic or English). Not supported: scanned PDFs
+(no OCR), old `.doc`, Excel, PowerPoint, images.
 
 ## Chat interface
 A Streamlit chat (`ui/app.py`) that streams answers and shows:
@@ -61,7 +73,8 @@ A Streamlit chat (`ui/app.py`) that streams answers and shows:
   (re-ranker scores, what passed the cut-off, timings);
 - urgent-care notices, low-confidence and language warnings, and the medical disclaimer;
 - Arabic right-to-left automatically, per paragraph, next to English;
-- a source-language filter and example questions.
+- a source-language filter and example questions;
+- the list of loaded documents and an upload button (see *Adding documents*).
 
 It listens on `localhost` only and Streamlit usage statistics are off (`.streamlit/config.toml`).
 Start it manually with `streamlit run ui/app.py`.
