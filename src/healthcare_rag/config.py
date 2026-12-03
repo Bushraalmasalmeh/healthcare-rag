@@ -21,7 +21,8 @@ OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 LLM_MODEL = os.getenv("LLM_MODEL", "healthcare-rag-llm")
 
 # Embeddings (Hugging Face, run locally via sentence-transformers)
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-base-en-v1.5")
+# bge-m3: multilingual (Arabic + English), cross-lingual retrieval, 1024-dim, MIT license
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
 
 # Vector store
 CHROMA_COLLECTION = os.getenv("CHROMA_COLLECTION", "healthcare_docs")

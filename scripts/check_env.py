@@ -68,16 +68,28 @@ def _embeddings():
     import torch
     from sentence_transformers import SentenceTransformer, util
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = SentenceTransformer(config.EMBEDDING_MODEL, device=device)
+    model = SentenceTransformer(
+        config.EMBEDDING_MODEL, device=device,
+        model_kwargs={"torch_dtype": torch.float16} if device == "cuda" else {},
+    )
     vecs = model.encode(
-        ["High blood pressure treatment", "Managing hypertension", "Knee replacement surgery"],
+        [
+            "High blood pressure treatment",   # EN query
+            "Managing hypertension",           # EN related
+            "Knee replacement surgery",        # EN unrelated
+            "علاج ارتفاع ضغط الدم",            # AR: "treatment of high blood pressure"
+        ],
         normalize_embeddings=True,
     )
     related = float(util.cos_sim(vecs[0], vecs[1]))
     unrelated = float(util.cos_sim(vecs[0], vecs[2]))
-    assert related > unrelated, "embedding similarity looks wrong"
+    cross = float(util.cos_sim(vecs[3], vecs[1]))
+    cross_unrelated = float(util.cos_sim(vecs[3], vecs[2]))
+    assert related > unrelated, "English similarity looks wrong"
+    assert cross > cross_unrelated, "Arabic->English similarity looks wrong (model not multilingual?)"
     return (f"{config.EMBEDDING_MODEL} on {device}, dim={vecs.shape[1]}, "
-            f"sim(related)={related:.2f} > sim(unrelated)={unrelated:.2f}")
+            f"EN related {related:.2f} > unrelated {unrelated:.2f}; "
+            f"AR->EN related {cross:.2f} > unrelated {cross_unrelated:.2f}")
 
 
 @check("ChromaDB read/write")

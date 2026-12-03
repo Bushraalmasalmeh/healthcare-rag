@@ -9,7 +9,8 @@ Hugging Face models, LLM served by Ollama, ChromaDB vector store.
 | Part | Choice |
 |---|---|
 | LLM | `Qwen2.5-3B-Instruct` Q4_K_M GGUF (Hugging Face) → Ollama model `healthcare-rag-llm` |
-| Embeddings | `BAAI/bge-base-en-v1.5` (switch to `BAAI/bge-m3` for Arabic) via sentence-transformers |
+| Embeddings | `BAAI/bge-m3` (Arabic + English, cross-lingual) via sentence-transformers |
+| Languages | Arabic and English documents and questions |
 | Vector store | ChromaDB (persistent, on disk) |
 | API / UI | FastAPI + Streamlit |
 
@@ -63,3 +64,24 @@ ollama create healthcare-rag-llm -f ollama/Modelfile
 python scripts/check_env.py
 pytest
 ```
+
+## Ingesting documents
+Put PDF, DOCX, TXT or MD files (Arabic or English) in `data/raw/`, then, **with the virtual
+environment activated** (`.\.venv\Scripts\Activate.ps1`; your prompt shows `(.venv)`):
+```powershell
+python scripts/ingest.py
+```
+Each document becomes a cleaned JSON file in `data/processed/` (text per page, language,
+warnings), plus a `manifest.json` summary. Source documents are not committed to git.
+
+What the cleaning handles:
+- **Arabic PDFs:** presentation-form letters (NFKC), lam-alef ligatures exported as glyph names,
+  text extracted in reversed (visual) word order, tatweel and diacritics.
+- **All documents:** repeated headers/footers and page numbers, bullets, hyphenated line breaks,
+  duplicate files, per-page language detection (`ar` / `en` / `mixed`).
+
+Known limitations:
+- Scanned (image-only) pages have no text; they are reported as warnings (OCR is not included).
+- Tables are extracted cell by cell, one value per line.
+- Some Arabic PDFs with broken font encodings can still have imperfect word order near ligatures;
+  these documents carry a warning in `manifest.json`.
