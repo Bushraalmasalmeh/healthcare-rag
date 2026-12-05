@@ -21,6 +21,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from healthcare_rag import config
 from healthcare_rag.generation import RAGAnswerer
 from healthcare_rag.knowledge_base import list_documents
+from healthcare_rag.monitoring import QueryLogger, read_records, summarize
 
 from .schemas import (AskRequest, AskResponse, Citation, DocumentInfo, HealthResponse, SearchHit, SearchRequest,
                       SearchResponse)
@@ -32,16 +33,17 @@ def _pages(metadata: dict) -> str:
 
 
 def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
-               processed_dir=config.DATA_PROCESSED_DIR) -> FastAPI:
+               processed_dir=config.DATA_PROCESSED_DIR, logger: QueryLogger | None = None) -> FastAPI:
     """Build the app. Tests pass a ready answerer; normally the real models load at startup."""
     api_key = config.API_KEY if api_key is None else api_key
+    logger = logger or QueryLogger()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         if answerer is None:
             from healthcare_rag.generation import build_answerer
             app.state.answerer = build_answerer()
-            app.state.answerer.llm.warm_up()
+            app.state.answerer.warm_up()
         else:
             app.state.answerer = answerer
         app.state.lock = threading.Lock()
@@ -86,6 +88,7 @@ def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
                 answer = a.answer(body.question, language_filter=body.source_language)
             except Exception as exc:   # most often: Ollama is not running
                 raise HTTPException(status_code=503, detail=f"The answer could not be generated: {exc}") from exc
+        logger.log(answer, channel="api")
         return AskResponse(
             question=answer.question, answer=answer.text, language=answer.language, refused=answer.refused,
             emergency=answer.emergency, safety_notice=answer.safety_notice,
@@ -104,6 +107,11 @@ def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
             SearchHit(source=c.metadata["source"], pages=_pages(c.metadata), language=c.metadata.get("language", ""),
                       relevance=round(c.score, 4), vector_similarity=round(c.dense_score, 4), text=c.text)
             for c in result.chunks])
+
+    @app.get("/stats", tags=["status"], dependencies=[Depends(require_key)])
+    def stats(days: int | None = None) -> dict:
+        """Usage summary from the privacy-safe logs (no question text unless LOG_QUESTIONS=true)."""
+        return summarize(read_records(logger.log_dir, days))
 
     @app.get("/documents", response_model=list[DocumentInfo], tags=["documents"],
              dependencies=[Depends(require_key)])

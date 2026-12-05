@@ -106,6 +106,13 @@ class RAGAnswerer:
         self.retriever = retriever
         self.llm = llm
 
+    def warm_up(self) -> None:
+        """Load everything into GPU memory before the first question (call once at startup)."""
+        if hasattr(self.retriever, "warm_up"):
+            self.retriever.warm_up()
+        if hasattr(self.llm, "warm_up"):
+            self.llm.warm_up()
+
     def answer(self, question: str, language_filter: str | None = None,
                on_token: Callable[[str], None] | None = None) -> Answer:
         """Answer a question. on_token receives the answer text as it streams (for UIs).

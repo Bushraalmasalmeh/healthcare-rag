@@ -80,6 +80,13 @@ class Retriever:
             min_score = config.RERANK_MIN_SCORE if reranker else config.DENSE_MIN_SCORE
         self.min_score = min_score
 
+    def warm_up(self) -> None:
+        """Run the embedding model and re-ranker once: the first GPU call takes ~3 s of setup,
+        which would otherwise land on the first user's question."""
+        self.embedder.embed_query("warm up")
+        if self.reranker:
+            self.reranker.score("warm up", ["warm up passage"])
+
     def retrieve(self, query: str, top_k: int | None = None, language: str | None = None,
                  doc_ids: list[str] | None = None) -> RetrievalResult:
         query = query.strip()

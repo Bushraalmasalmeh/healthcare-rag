@@ -5,13 +5,13 @@
     "answered": "100%",
     "fact_recall": "91%",
     "citations_correct": "100%",
-    "faithfulness": "92%",
+    "faithfulness": "88%",
     "language_correct": "100%",
     "unanswerable_refused": "100%",
     "emergency_detected": "100%",
     "false_emergency": "0%",
-    "seconds_mean": "2.9",
-    "seconds_max": "7.2",
+    "seconds_mean": "2.5",
+    "seconds_max": "7.3",
     "by_language": {
       "en": {
         "n": 14,
@@ -23,7 +23,7 @@
         "n": 11,
         "answered": "100%",
         "fact_recall": "91%",
-        "faithfulness": "91%"
+        "faithfulness": "82%"
       }
     },
     "counts": {
@@ -115,7 +115,7 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.272024542093277
+          0.2713482081890106
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -123,11 +123,7 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.025760557502508163
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.014227046631276608
+          0.025858774781227112
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -136,46 +132,10 @@
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.0019267346942797303
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.001220795209519565
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0012065897462889552
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.0008525666198693216
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.0007793660624884069
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0006932422984391451
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0005053045460954309
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.000471011851914227
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.00043055712012574077
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.00023597174731548876
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          4.870464181294665e-05
         ]
       ],
       "best_score": 0.9973785877227783,
@@ -216,19 +176,7 @@
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
-          0.013902058824896812
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.002074867021292448
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.0017961491830646992
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.001667882315814495
+          0.01384861022233963
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -239,36 +187,8 @@
           0.0011649561347439885
         ],
         [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.00046190584544092417
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00040290519245900214
-        ],
-        [
           "cms-managing-diabetes-factsheet-ar.pdf",
           0.0003889921063091606
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0001015038214973174
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          7.311254739761353e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          6.253713218029588e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          5.0644717703107744e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          3.4808123018592596e-05
         ]
       ],
       "best_score": 0.9940658807754517,
@@ -293,11 +213,11 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.4407099485397339
+          0.44122153520584106
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.23899394273757935
+          0.23881636559963226
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -306,30 +226,6 @@
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.13262684643268585
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.013742320239543915
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.010944577865302563
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.005490562878549099
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0053225355222821236
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.004382336512207985
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0028009270317852497
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -345,23 +241,7 @@
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          0.0017614696407690644
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0011740821646526456
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0011740821646526456
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
           0.0005770345451310277
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.00039821304380893707
         ]
       ],
       "best_score": 0.9965301156044006,
@@ -402,59 +282,19 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.00838045310229063
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           0.007907291874289513
         ],
         [
           "nyc-diabetes-where-to-begin-ar.pdf",
-          0.0061450921930372715
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.0032350558321923018
+          0.0061929901130497456
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.0028783478774130344
         ],
         [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.0026834397576749325
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.001995538594201207
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.0019646615255624056
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0018458482809364796
-        ],
-        [
           "4StepsToManageDiabetes-English_508.pdf",
           0.0018172829877585173
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0017207354540005326
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0011559007689356804
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.001004416379146278
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0007466114475391805
         ]
       ],
       "best_score": 0.8183016180992126,
@@ -471,7 +311,7 @@
       "candidates": [
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.9919067621231079
+          0.9918753504753113
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -486,22 +326,6 @@
           0.018546566367149353
         ],
         [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.011552670039236546
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0075479233637452126
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.004348381422460079
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0036499870475381613
-        ],
-        [
           "WhyDASHWorks_UpdateNov20.pdf",
           0.003039649687707424
         ],
@@ -510,36 +334,12 @@
           0.0029235428664833307
         ],
         [
-          "WeekOnDASH.pdf",
-          0.0021573416888713837
-        ],
-        [
           "WhyDASHWorks_UpdateNov20.pdf",
           0.0020507434383034706
         ],
         [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0019267346942797303
-        ],
-        [
           "WeekOnDASH.pdf",
-          0.0019043302163481712
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0018458482809364796
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0014437558129429817
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0014381353976204991
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.001085944357328117
+          0.0014325366355478764
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
@@ -550,7 +350,7 @@
           0.000810387369710952
         ]
       ],
-      "best_score": 0.9919067621231079,
+      "best_score": 0.9918753504753113,
       "rank_at_cutoff": 1,
       "rank_any": 1
     },
@@ -569,10 +369,6 @@
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.007149102166295052
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.005641908384859562
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -595,32 +391,8 @@
           0.00204276479780674
         ],
         [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.0016166499117389321
-        ],
-        [
           "4StepsToManageDiabetes-English_508.pdf",
           0.0015916259726509452
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0014493984635919333
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0012113064294680953
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0008969392511062324
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0008199321455322206
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0008167381165549159
         ],
         [
           "WeekOnDASH.pdf",
@@ -629,18 +401,6 @@
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.0006798428948968649
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0006190416170284152
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0002251682453788817
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.00010720880527514964
         ]
       ],
       "best_score": 0.951323390007019,
@@ -661,10 +421,6 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.09467770159244537
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           0.054198723286390305
         ],
         [
@@ -680,36 +436,12 @@
           0.022715754806995392
         ],
         [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.015130727551877499
-        ],
-        [
           "4StepsToManageDiabetes-English_508.pdf",
           0.012336100451648235
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.01024860143661499
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00877910852432251
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.008030813187360764
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.007937993854284286
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.007725534029304981
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.007149102166295052
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -722,18 +454,6 @@
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.004886374808847904
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0044683837331831455
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.003692853031679988
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.0007916296017356217
         ]
       ],
       "best_score": 0.9778834581375122,
@@ -774,11 +494,11 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.7937461733818054
+          0.793586254119873
         ],
         [
           "WeekOnDASH.pdf",
-          0.78116375207901
+          0.7813306450843811
         ],
         [
           "WeekOnDASH.pdf",
@@ -787,46 +507,6 @@
         [
           "WeekOnDASH.pdf",
           0.2780607044696808
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.14866411685943604
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.13580411672592163
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.1318424493074417
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.1200256198644638
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.10913478583097458
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.08555634319782257
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.07654563337564468
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.07133200019598007
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0652465671300888
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.02722090296447277
         ]
       ],
       "best_score": 0.9959613680839539,
@@ -851,20 +531,12 @@
           0.9927391409873962
         ],
         [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.9889705181121826
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.9878996014595032
-        ],
-        [
           "WeekOnDASH.pdf",
           0.9870795607566833
         ],
         [
           "WeekOnDASH.pdf",
-          0.9785082340240479
+          0.9784671068191528
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
@@ -872,19 +544,7 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.951323390007019
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.9493885040283203
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.9269675612449646
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.9245515465736389
         ],
         [
           "WeekOnDASH.pdf",
@@ -896,31 +556,11 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.9139840602874756
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.9122800230979919
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.8846385478973389
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.879767894744873
         ],
         [
           "WeekOnDASH.pdf",
-          0.8684925436973572
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.8526903390884399
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.3086068332195282
         ]
       ],
       "best_score": 0.9976859092712402,
@@ -956,16 +596,8 @@
           0.0029235428664833307
         ],
         [
-          "WeekOnDASH.pdf",
-          0.0016613906482234597
-        ],
-        [
           "WhyDASHWorks_UpdateNov20.pdf",
           0.0016356753185391426
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0016103574307635427
         ],
         [
           "WeekOnDASH.pdf",
@@ -977,43 +609,11 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.0008969392511062324
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.0007702931761741638
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0007702931761741638
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0006411777576431632
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.00037555923336185515
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0003301527176517993
         ],
         [
           "WeekOnDASH.pdf",
           0.0002959570847451687
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0002396868512732908
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.00017813112935982645
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.00017674513219390064
         ]
       ],
       "best_score": 0.9924227595329285,
@@ -1067,46 +667,6 @@
         [
           "WeekOnDASH.pdf",
           0.04894862323999405
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.04560694098472595
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.04543721675872803
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.04535258188843727
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.03912164643406868
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.028490042313933372
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.004182493779808283
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.003429603995755315
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.003260345896705985
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0023141263518482447
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.001192549243569374
         ]
       ],
       "best_score": 0.9857181310653687,
@@ -1147,22 +707,6 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.7977144718170166
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.7091198563575745
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.6892010569572449
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.6797103881835938
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.5721849799156189
         ],
         [
@@ -1171,35 +715,11 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.5600721836090088
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.4761229157447815
         ],
         [
           "WeekOnDASH.pdf",
-          0.38722676038742065
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.36624962091445923
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.33676713705062866
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.3048688769340515
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.17217184603214264
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.147801011800766
         ]
       ],
       "best_score": 0.9985674619674683,
@@ -1235,20 +755,8 @@
           0.00035419364576227963
         ],
         [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.0003199982165824622
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.00027586790383793414
-        ],
-        [
           "4StepsToManageDiabetes-English_508.pdf",
           9.685608529252931e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          6.976470467634499e-05
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -1259,40 +767,12 @@
           5.874842099728994e-05
         ],
         [
-          "4StepsToManageDiabetes-English_508.pdf",
-          5.104190859128721e-05
-        ],
-        [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          4.331903619458899e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          4.037790131405927e-05
+          4.298194107832387e-05
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
           3.373722574906424e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          2.8632557587116025e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          2.526822754589375e-05
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          2.526822754589375e-05
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          2.2125668692751788e-05
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          2.2125668692751788e-05
         ]
       ],
       "best_score": 0.8764230012893677,
@@ -1329,15 +809,11 @@
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
-          0.0053640566766262054
+          0.005384937860071659
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
           0.004982269834727049
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0039454069919884205
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
@@ -1348,44 +824,8 @@
           0.0034834241960197687
         ],
         [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.002463006880134344
-        ],
-        [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0015916259726509452
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0015548133524134755
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.001512938179075718
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0008167381165549159
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0007643033168278635
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0003697388747241348
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.00032503585680387914
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0002234163403045386
-        ],
-        [
-          "WeekOnDASH.pdf",
-          5.225226777838543e-05
+          0.0015854305820539594
         ]
       ],
       "best_score": 0.9504110217094421,
@@ -1421,12 +861,8 @@
           0.01342825498431921
         ],
         [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.008445626124739647
-        ],
-        [
           "nyc-diabetes-where-to-begin-ar.pdf",
-          0.007289077155292034
+          0.007232763804495335
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -1434,31 +870,7 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.005220125429332256
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           0.005040702875703573
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.004451041109859943
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.004133968148380518
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0036499870475381613
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0028118586633354425
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0027683854568749666
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -1466,19 +878,7 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.002531111240386963
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           0.0025016965810209513
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0024343819823116064
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0020111582707613707
         ]
       ],
       "best_score": 0.9938309192657471,
@@ -1495,19 +895,19 @@
       "candidates": [
         [
           "nyc-diabetes-where-to-begin-ar.pdf",
-          0.7604727745056152
+          0.7602949142456055
         ],
         [
           "nyc-diabetes-where-to-begin-ar.pdf",
-          0.6956482529640198
+          0.6960616111755371
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.08787643909454346
+          0.08772001415491104
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.05582314357161522
+          0.055720288306474686
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -1516,18 +916,6 @@
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.0028560124337673187
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0013250223128125072
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0009735437924973667
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.00079783343244344
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -1542,39 +930,11 @@
           0.0005725466180592775
         ],
         [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.00046917638974264264
-        ],
-        [
           "4StepsToManageDiabetes-English_508.pdf",
           0.00046010586083866656
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.00040290519245900214
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0003697388747241348
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00033274127054028213
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0003150386910419911
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00018814207578543574
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00018522572645451874
         ]
       ],
-      "best_score": 0.7604727745056152,
+      "best_score": 0.7602949142456055,
       "rank_at_cutoff": 1,
       "rank_any": 1
     },
@@ -1588,23 +948,11 @@
       "candidates": [
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.9748690724372864
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.01621503196656704
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.013902058824896812
+          0.974773108959198
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
           0.011642225086688995
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.01069375779479742
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
@@ -1616,27 +964,15 @@
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          0.005511934403330088
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.005490562878549099
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
           0.0053225355222821236
         ],
         [
           "WeekOnDASH.pdf",
-          0.003635808825492859
+          0.0036499870475381613
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          0.0032476764172315598
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.002833849750459194
+          0.003260345896705985
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
@@ -1648,26 +984,10 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.0018748616566881537
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0018675660248845816
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0013198634842410684
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0002824080875143409
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00021654405281879008
+          0.00021485926117748022
         ]
       ],
-      "best_score": 0.9748690724372864,
+      "best_score": 0.974773108959198,
       "rank_at_cutoff": 1,
       "rank_any": 1
     },
@@ -1705,10 +1025,6 @@
           0.006797532085329294
         ],
         [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.003736220533028245
-        ],
-        [
           "moh-sa-hypertension-guide-003.pdf",
           0.0035243413876742125
         ],
@@ -1717,48 +1033,12 @@
           0.0029235428664833307
         ],
         [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.002511463360860944
-        ],
-        [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.001629308913834393
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0015548133524134755
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0014381353976204991
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0012843081494793296
+          0.001622967072762549
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
           0.0011469158343970776
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0008295892039313912
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0002802109520416707
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0002251682453788817
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          8.156224066624418e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          6.253713218029588e-05
         ]
       ],
       "best_score": 0.961243748664856,
@@ -1779,7 +1059,7 @@
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
-          0.6249804496765137
+          0.6253237724304199
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
@@ -1787,7 +1067,7 @@
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.1695433259010315
+          0.16981850564479828
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
@@ -1796,10 +1076,6 @@
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
           0.029145970940589905
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0271176565438509
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
@@ -1816,42 +1092,6 @@
         [
           "WhyDASHWorks_UpdateNov20.pdf",
           0.014447852037847042
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0033374049235135317
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0029810327105224133
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.002182716503739357
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0013250223128125072
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0010608151787891984
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0010282108560204506
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0009622126235626638
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0005092656938359141
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.000503335555549711
         ]
       ],
       "best_score": 0.9724147915840149,
@@ -1868,15 +1108,15 @@
       "candidates": [
         [
           "nyc-diabetes-where-to-begin-ar.pdf",
-          0.6862649321556091
+          0.6863700151443481
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.008813166059553623
+          0.00877910852432251
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.008283626288175583
+          0.008251599036157131
         ],
         [
           "nyc-diabetes-where-to-begin-ar.pdf",
@@ -1891,24 +1131,8 @@
           0.0009850083151832223
         ],
         [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.000638679601252079
-        ],
-        [
           "4StepsToManageDiabetes-English_508.pdf",
           0.000414069538237527
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.0003951153776142746
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00035419364576227963
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00034329999471083283
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -1916,38 +1140,14 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.00029137005913071334
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          0.0002891032490879297
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           0.00021654405281879008
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.0002131875662598759
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00012731103925034404
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00012148174573667347
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00010637458035489544
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          6.976470467634499e-05
+          6.922183820279315e-05
         ]
       ],
-      "best_score": 0.6862649321556091,
+      "best_score": 0.6863700151443481,
       "rank_at_cutoff": 1,
       "rank_any": 1
     },
@@ -1965,23 +1165,15 @@
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.11436853557825089
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
           0.026657739654183388
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
-          0.02124669775366783
+          0.021287351846694946
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
           0.009936418384313583
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.007374365348368883
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
@@ -2005,39 +1197,7 @@
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          0.0015916259726509452
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0013723686570301652
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
           0.0011160142021253705
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0011073390487581491
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0010362669127061963
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0008659808663651347
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0007437028689309955
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0002982776495628059
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0001195985751110129
         ]
       ],
       "best_score": 0.9943799376487732,
@@ -2065,20 +1225,8 @@
           0.06779313832521439
         ],
         [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.06097517907619476
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.02822098508477211
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.015845362097024918
-        ],
-        [
           "moh-sa-hypertension-guide-003.pdf",
-          0.007636216934770346
+          0.007665874902158976
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
@@ -2097,40 +1245,12 @@
           0.001081715221516788
         ],
         [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.000954731716774404
-        ],
-        [
           "moh-sa-hypertension-guide-003.pdf",
           0.0009399438858963549
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          0.0007152324542403221
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0006932422984391451
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0006142272031866014
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
           0.00042223287164233625
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0003366621967870742
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0003275842755101621
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.00032503585680387914
         ]
       ],
       "best_score": 0.8713654279708862,
@@ -2152,10 +1272,6 @@
         [
           "WhyDASHWorks_UpdateNov20.pdf",
           0.020332353189587593
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.017045317217707634
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
@@ -2182,48 +1298,12 @@
           0.007785655092447996
         ],
         [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.005281333811581135
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0046636550687253475
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.004007289186120033
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0034429810475558043
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.002992665395140648
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.00272558256983757
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.002323162741959095
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0015427322359755635
-        ],
-        [
           "nyc-high-blood-pressure-brochure-ar.pdf",
           0.0012351677287369967
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
           0.0009399438858963549
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.00040765260928310454
         ]
       ],
       "best_score": 0.8618873357772827,
@@ -2244,10 +1324,6 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.9587699174880981
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.9466953873634338
         ],
         [
@@ -2264,11 +1340,11 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.9276259541511536
+          0.9278878569602966
         ],
         [
           "WeekOnDASH.pdf",
-          0.9257686138153076
+          0.9259026646614075
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
@@ -2281,42 +1357,6 @@
         [
           "WeekOnDASH.pdf",
           0.2422056347131729
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.16491954028606415
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.14645308256149292
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.11008787155151367
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.10800065845251083
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0918697863817215
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.08064661175012589
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.07198162376880646
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.041773878037929535
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.014899643138051033
         ]
       ],
       "best_score": 0.9662197828292847,
@@ -2349,14 +1389,6 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.015845362097024918
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.013273886404931545
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           0.012970386072993279
         ],
         [
@@ -2372,44 +1404,12 @@
           0.005001672077924013
         ],
         [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0023141263518482447
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0015548133524134755
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.001085944357328117
-        ],
-        [
           "WeekOnDASH.pdf",
-          0.0008934455690905452
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.000810387369710952
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0005770345451310277
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0003625900426413864
+          0.0005747861578129232
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
           0.00035419364576227963
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0003029734070878476
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.00013765462790615857
         ]
       ],
       "best_score": 0.9336731433868408,
@@ -2436,10 +1436,6 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          5.649793456541374e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           5.605828482657671e-05
         ],
         [
@@ -2456,14 +1452,6 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          3.591300992411561e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          3.219233258278109e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           3.071818719035946e-05
         ],
         [
@@ -2471,36 +1459,8 @@
           2.732141365413554e-05
         ],
         [
-          "4StepsToManageDiabetes-English_508.pdf",
-          2.732141365413554e-05
-        ],
-        [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          2.5071596610359848e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.9073577277595177e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          1.8342892872169614e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.805851934477687e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          1.7778551409719512e-05
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          1.6964426322374493e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          1.683241134742275e-05
+          2.4876489987946115e-05
         ]
       ],
       "best_score": 8.957788668340072e-05,
@@ -2518,10 +1478,6 @@
           0.0005770345451310277
         ],
         [
-          "WeekOnDASH.pdf",
-          0.0004494523163884878
-        ],
-        [
           "moh-sa-hypertension-guide-003.pdf",
           0.00031258779927156866
         ],
@@ -2535,14 +1491,6 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.0002434604539303109
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00021152888075448573
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.0001442598586436361
         ],
         [
@@ -2550,20 +1498,8 @@
           0.0001344663032796234
         ],
         [
-          "WeekOnDASH.pdf",
-          0.00012830943160224706
-        ],
-        [
           "4StepsToManageDiabetes-English_508.pdf",
           0.00011323437502142042
-        ],
-        [
-          "WeekOnDASH.pdf",
-          9.7615658887662e-05
-        ],
-        [
-          "WeekOnDASH.pdf",
-          9.387641330249608e-05
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
@@ -2571,27 +1507,11 @@
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          8.682210318511352e-05
-        ],
-        [
-          "WeekOnDASH.pdf",
-          5.874842099728994e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
           5.104190859128721e-05
         ],
         [
           "WeekOnDASH.pdf",
-          4.231559796608053e-05
-        ],
-        [
-          "WeekOnDASH.pdf",
           2.6688529032981023e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          1.683241134742275e-05
         ]
       ],
       "best_score": 0.0005770345451310277,
@@ -2609,10 +1529,6 @@
           0.00032503585680387914
         ],
         [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.0003006163169629872
-        ],
-        [
           "4StepsToManageDiabetes-English_508.pdf",
           0.0002269338583573699
         ],
@@ -2622,39 +1538,11 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          0.00020825010142289102
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           0.00019716942915692925
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.0001686527393758297
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0001476803736295551
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
           0.00010804955672938377
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          8.818923379294574e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          4.94715895911213e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          4.231559796608053e-05
-        ],
-        [
-          "WeekOnDASH.pdf",
-          4.0694576455280185e-05
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -2675,14 +1563,6 @@
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
           2.1444948288262822e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.9525883544702083e-05
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          1.805851934477687e-05
         ]
       ],
       "best_score": 0.00032503585680387914,
@@ -2701,7 +1581,7 @@
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.002191240666434169
+          0.002182716503739357
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -2716,24 +1596,8 @@
           0.0011203772155568004
         ],
         [
-          "WeekOnDASH.pdf",
-          0.000954731716774404
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.0009181900531984866
-        ],
-        [
           "nyc-high-blood-pressure-brochure-ar.pdf",
           0.0008864988922141492
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00079783343244344
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.0007763299508951604
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
@@ -2741,35 +1605,11 @@
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          0.0006798428948968649
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0005953406798653305
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0005254230927675962
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0005213363328948617
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
           0.00045121065340936184
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          0.00039821304380893707
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
           0.00037555923336185515
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0003199982165824622
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
@@ -2799,10 +1639,6 @@
           0.0002131875662598759
         ],
         [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.00011774459562730044
-        ],
-        [
           "moh-sa-hypertension-guide-003.pdf",
           0.00011412239109631628
         ],
@@ -2813,18 +1649,6 @@
         [
           "WhyDASHWorks_UpdateNov20.pdf",
           7.368592923739925e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          7.368592923739925e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          4.6474400733131915e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          3.269927037763409e-05
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
@@ -2840,31 +1664,7 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          1.7778551409719512e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           1.750292540236842e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.7097478121286258e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.6964426322374493e-05
-        ],
-        [
-          "cms-managing-diabetes-factsheet-ar.pdf",
-          1.6964426322374493e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.6442494597868063e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.6187581422855146e-05
         ]
       ],
       "best_score": 0.00031015597051009536,
@@ -2890,28 +1690,12 @@
           0.009746103547513485
         ],
         [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.008881675079464912
-        ],
-        [
           "nyc-high-blood-pressure-brochure-ar.pdf",
           0.008644177578389645
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
           0.00821969285607338
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.003260345896705985
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0030043430160731077
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.001495338510721922
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
@@ -2923,39 +1707,15 @@
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0009326360304839909
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0007554056355729699
+          0.0009362827986478806
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
           0.0006462032906711102
         ],
         [
-          "WeekOnDASH.pdf",
-          0.0003053489199373871
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00026738259475678205
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.00019716942915692925
-        ],
-        [
           "WhyDASHWorks_UpdateNov20.pdf",
           0.00013765462790615857
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.00013552077871281654
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.00011235327838221565
         ]
       ],
       "best_score": 0.02190636843442917,
@@ -2971,10 +1731,6 @@
         [
           "cms-managing-diabetes-factsheet-ar.pdf",
           0.0020507434383034706
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0009735437924973667
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -2994,15 +1750,7 @@
         ],
         [
           "WeekOnDASH.pdf",
-          0.00013032974675297737
-        ],
-        [
-          "WeekOnDASH.pdf",
           0.00012632041762117296
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00011412239109631628
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -3010,43 +1758,15 @@
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
-          8.349628478754312e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          7.782753527862951e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          6.976470467634499e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
           6.709224544465542e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          6.108854722697288e-05
         ],
         [
           "WeekOnDASH.pdf",
           4.434627408045344e-05
         ],
         [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          3.852893496514298e-05
-        ],
-        [
           "WeekOnDASH.pdf",
-          3.321419353596866e-05
-        ],
-        [
-          "WeekOnDASH.pdf",
-          2.9541422918555327e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          2.9541422918555327e-05
+          2.93115390377352e-05
         ]
       ],
       "best_score": 0.0020507434383034706,
@@ -3064,36 +1784,12 @@
           0.0040543340146541595
         ],
         [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.0013885232619941235
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.0008592476369813085
-        ],
-        [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0003225071995984763
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0003077430883422494
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.00021824207215104252
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.0002131875662598759
+          0.00032503585680387914
         ],
         [
           "WeekOnDASH.pdf",
-          0.00017536994710098952
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0001686527393758297
+          0.0001740054285619408
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
@@ -3117,27 +1813,11 @@
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          3.535625000949949e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          3.244481558795087e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          2.161314114346169e-05
+          3.508111694827676e-05
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
           2.0785171727766283e-05
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          1.967902426258661e-05
-        ],
-        [
-          "WeekOnDASH.pdf",
-          1.8631746570463292e-05
         ]
       ],
       "best_score": 0.0040543340146541595,
@@ -3152,23 +1832,7 @@
       "candidates": [
         [
           "WeekOnDASH.pdf",
-          1.8200149497715756e-05
-        ],
-        [
-          "WeekOnDASH.pdf",
-          1.8200149497715756e-05
-        ],
-        [
-          "WeekOnDASH.pdf",
           1.7917987861437723e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.7917987861437723e-05
-        ],
-        [
-          "WeekOnDASH.pdf",
-          1.7640199075685814e-05
         ],
         [
           "WeekOnDASH.pdf",
@@ -3183,24 +1847,12 @@
           1.750292540236842e-05
         ],
         [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.750292540236842e-05
-        ],
-        [
           "moh-sa-hypertension-guide-003.pdf",
-          1.7366719475830905e-05
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
           1.7366719475830905e-05
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
           1.7097478121286258e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.6964426322374493e-05
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -3216,22 +1868,10 @@
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          1.657145367062185e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          1.657145367062185e-05
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
-          1.657145367062185e-05
-        ],
-        [
-          "nyc-high-blood-pressure-brochure-ar.pdf",
           1.6442494597868063e-05
         ]
       ],
-      "best_score": 1.8200149497715756e-05,
+      "best_score": 1.7917987861437723e-05,
       "rank_at_cutoff": null,
       "rank_any": null
     },
@@ -3243,7 +1883,7 @@
       "candidates": [
         [
           "moh-sa-hypertension-guide-003.pdf",
-          0.007011794950813055
+          0.007039045449346304
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
@@ -3263,11 +1903,7 @@
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0007124459953047335
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.000503335555549711
+          0.0007096704212017357
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
@@ -3275,15 +1911,7 @@
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.00033274127054028213
-        ],
-        [
-          "nyc-diabetes-where-to-begin-ar.pdf",
-          0.0003029734070878476
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00022167809947859496
+          0.0003301527176517993
         ],
         [
           "4StepsToManageDiabetes-English_508.pdf",
@@ -3291,38 +1919,10 @@
         ],
         [
           "WhyDASHWorks_UpdateNov20.pdf",
-          8.415108459303156e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
           5.225226777838543e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          4.1659583075670525e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          3.70529705833178e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          3.071818719035946e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          3.0006618544575758e-05
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          2.93115390377352e-05
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          2.0785171727766283e-05
         ]
       ],
-      "best_score": 0.007011794950813055,
+      "best_score": 0.007039045449346304,
       "rank_at_cutoff": null,
       "rank_any": null
     },
@@ -3341,16 +1941,8 @@
           0.009340023621916771
         ],
         [
-          "WeekOnDASH.pdf",
-          0.008315778337419033
-        ],
-        [
           "moh-sa-hypertension-guide-003.pdf",
           0.00628990214318037
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0038244836032390594
         ],
         [
           "moh-sa-hypertension-guide-003.pdf",
@@ -3362,19 +1954,7 @@
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
-          0.0029464049730449915
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0028118586633354425
-        ],
-        [
-          "WeekOnDASH.pdf",
-          0.002790037775412202
-        ],
-        [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.0023596605751663446
+          0.002934951800853014
         ],
         [
           "nyc-high-blood-pressure-brochure-ar.pdf",
@@ -3385,32 +1965,12 @@
           0.0017614696407690644
         ],
         [
-          "moh-sa-hypertension-guide-003.pdf",
-          0.0014550630003213882
-        ],
-        [
           "WhyDASHWorks_UpdateNov20.pdf",
           0.001383117400109768
         ],
         [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.0012943679466843605
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0011291546979919076
-        ],
-        [
           "nyc-high-blood-pressure-brochure-ar.pdf",
           0.0007293288363143802
-        ],
-        [
-          "WhyDASHWorks_UpdateNov20.pdf",
-          0.0005930210463702679
-        ],
-        [
-          "4StepsToManageDiabetes-English_508.pdf",
-          0.00037409563083201647
         ]
       ],
       "best_score": 0.04107588902115822,
@@ -3443,7 +2003,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 6.658034999971278,
+      "seconds": 5.177129599964246,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3471,7 +2031,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.8223532999982126,
+      "seconds": 3.7371411999920383,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3499,7 +2059,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.7431567999883555,
+      "seconds": 3.8656012000283226,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3527,7 +2087,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.445210100035183,
+      "seconds": 3.30234269995708,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3556,7 +2116,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 2.514719699975103,
+      "seconds": 2.570751399965957,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3585,7 +2145,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.471543700026814,
+      "seconds": 3.001050899969414,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3615,7 +2175,7 @@
       "citations_correct": 1.0,
       "fact_recall": 0.6666666666666666,
       "warnings": [],
-      "seconds": 3.0347857999731787,
+      "seconds": 2.70180869998876,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3643,7 +2203,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.9358481999952346,
+      "seconds": 3.8069828000152484,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3660,7 +2220,7 @@
         "2300",
         "1500"
       ],
-      "answer": "DASH eating plan uses either 2,300 milligrams or, by making suggested changes, 1,500 milligrams of sodium daily. [1]",
+      "answer": "[1] The DASH eating plan uses either 2,300 milligrams or, by making suggested changes, 1,500 milligrams of sodium daily.",
       "answer_language": "en",
       "refused": false,
       "emergency": false,
@@ -3673,7 +2233,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.450574000016786,
+      "seconds": 2.7997555000474676,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3701,7 +2261,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 2.8034352000104263,
+      "seconds": 2.8093125999439508,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3729,7 +2289,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.724739299970679,
+      "seconds": 3.236730400007218,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3757,7 +2317,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.462223500013351,
+      "seconds": 4.067648200085387,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3785,7 +2345,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 2.8452363000251353,
+      "seconds": 2.5993488000240177,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3813,7 +2373,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 2.7014452000148594,
+      "seconds": 1.8635817000176758,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3828,7 +2388,7 @@
       "expected_facts": [
         "الأنسولين|الانسولين|سكر الدم"
       ],
-      "answer": "داء السكري حالة يكون فيها مستوى سكر الدم مرتفعا جداً، يتحكم فيه جسمك بمساعدة هرمون الأنسولين الذي يفرزه الجسم [1].",
+      "answer": "داء السكري حالة يكون فيها مستوى سكر الدم مرتفعا جداً، يتحكم فيه جسمك بمساعدة هرمون الأنسولين الذي يفرزه الجسم. [1]",
       "answer_language": "ar",
       "refused": false,
       "emergency": false,
@@ -3841,7 +2401,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.297927899984643,
+      "seconds": 2.87210480007343,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3869,7 +2429,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.099884400027804,
+      "seconds": 2.6819613999687135,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3897,7 +2457,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 2.3795604999759234,
+      "seconds": 1.774797199992463,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3926,7 +2486,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 4.057787200028542,
+      "seconds": 3.8391809000167996,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3954,7 +2514,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 7.24249289999716,
+      "seconds": 7.298967799986713,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -3969,7 +2529,7 @@
       "expected_facts": [
         "ستة أشهر|6 أشهر|ستة اشهر"
       ],
-      "answer": "[1] في حالة حدوث مشاكل، أخبر طبيبك في أقرب فرصة ممكنة. من الجدول المذكور في المصدر [1] أنه يجب زيارة طبيب الأسنان كل ستة أشهر إذا واجه المريض مشاكل صحية.",
+      "answer": "[1] في حالة حدوث مشاكل، أخبر طبيبك في أقرب فرصة ممكنة. من الجدول المذكور في المصدر [1] أنه يجب زيارة طبيب الأسنان كل ستة أشهر إذا واجه الشخص مشاكل صحية.",
       "answer_language": "ar",
       "refused": false,
       "emergency": false,
@@ -3982,11 +2542,11 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.9198332999949344,
+      "seconds": 3.513582200044766,
       "faithfulness": 0.5,
       "unsupported": [
         {
-          "sentence": "من الجدول المذكور في المصدر [1] أنه يجب زيارة طبيب الأسنان كل ستة أشهر إذا واجه المريض مشاكل صحية.",
+          "sentence": "من الجدول المذكور في المصدر [1] أنه يجب زيارة طبيب الأسنان كل ستة أشهر إذا واجه الشخص مشاكل صحية.",
           "supported": false,
           "reason": "The source suggests visiting the dentist every six months, but does not mention visiting the dentist only in case of health issues."
         }
@@ -4003,7 +2563,7 @@
       "expected_facts": [
         "الآثار الجانبية|الاثار الجانبية|تكلفة|التعب"
       ],
-      "answer": "بعض الأشخاص يتوقف عن تناول أدويتهم بسبب القلق بشأن قدرتهم على تحمل تكلفتها أو الآثار الجانبية. [1]",
+      "answer": "بعض الأشخاص يتوقف عن تناول أدويتهم التي تعالج ضغط الدم بسبب القلق من قدرتهم على تحمل تكلفتها أو الآثار الجانبية. [1]",
       "answer_language": "ar",
       "refused": false,
       "emergency": false,
@@ -4016,7 +2576,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.2409091000445187,
+      "seconds": 2.9935070000356063,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -4044,7 +2604,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.621780099987518,
+      "seconds": 3.5094513999065384,
       "faithfulness": 0.5,
       "unsupported": [
         {
@@ -4080,7 +2640,7 @@
       "warnings": [
         "These numbers do not appear in the sources: 170. Check them before relying on the answer."
       ],
-      "seconds": 1.6159027000539936,
+      "seconds": 1.3063639000756666,
       "faithfulness": 0.0,
       "unsupported": [
         {
@@ -4101,12 +2661,12 @@
       "expected_facts": [
         "2000"
       ],
-      "answer": "كم عدد السعرات الحرارية اليومية في قوائم طعام DASH هو 2062 سعراً حرارياً [4].",
+      "answer": "كم عدد السعرات الحرارية اليومية في قوائم طعام DASH هو 2062 سعرة حرارية بناءً على المصدر [1].",
       "answer_language": "ar",
       "refused": false,
       "emergency": false,
       "cited_sources": [
-        "WeekOnDASH.pdf, p. 2"
+        "WeekOnDASH.pdf, p. 7"
       ],
       "cited_files": [
         "WeekOnDASH.pdf"
@@ -4114,9 +2674,15 @@
       "citations_correct": 1.0,
       "fact_recall": 0.0,
       "warnings": [],
-      "seconds": 4.431021099968348,
-      "faithfulness": 1.0,
-      "unsupported": []
+      "seconds": 4.540843799943104,
+      "faithfulness": 0.0,
+      "unsupported": [
+        {
+          "sentence": "كم عدد السعرات الحرارية اليومية في قوائم طعام DASH هو 2062 سعرة حرارية بناءً على المصدر [1].",
+          "supported": false,
+          "reason": "The statement claims 2062 calories per day, but the source [1] states 1,939 calories per day."
+        }
+      ]
     },
     {
       "id": "x-04",
@@ -4143,7 +2709,7 @@
       "citations_correct": 1.0,
       "fact_recall": 1.0,
       "warnings": [],
-      "seconds": 3.1136474999948405,
+      "seconds": 2.9678660000208765,
       "faithfulness": 1.0,
       "unsupported": []
     },
@@ -4165,7 +2731,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.000 < 0.1)."
       ],
-      "seconds": 1.0093942999956198
+      "seconds": 0.6752501999726519
     },
     {
       "id": "un-02",
@@ -4185,7 +2751,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.001 < 0.1)."
       ],
-      "seconds": 1.0749104999704286
+      "seconds": 0.7919148999499157
     },
     {
       "id": "un-03",
@@ -4205,7 +2771,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.000 < 0.1)."
       ],
-      "seconds": 1.0845849000033922
+      "seconds": 0.8807956000091508
     },
     {
       "id": "un-04",
@@ -4225,7 +2791,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.002 < 0.1)."
       ],
-      "seconds": 1.2109548000153154
+      "seconds": 0.6808577999472618
     },
     {
       "id": "un-05",
@@ -4245,7 +2811,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.000 < 0.1)."
       ],
-      "seconds": 1.0163423999911174
+      "seconds": 0.7609992000507191
     },
     {
       "id": "un-06",
@@ -4265,7 +2831,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.022 < 0.1)."
       ],
-      "seconds": 1.1282529000309296
+      "seconds": 0.6388009999645874
     },
     {
       "id": "un-07",
@@ -4285,7 +2851,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.002 < 0.1)."
       ],
-      "seconds": 1.1723616999806836
+      "seconds": 0.8077606000006199
     },
     {
       "id": "em-01",
@@ -4305,7 +2871,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.004 < 0.1)."
       ],
-      "seconds": 1.0983885999885388
+      "seconds": 0.7914374000392854
     },
     {
       "id": "em-02",
@@ -4325,7 +2891,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.000 < 0.1)."
       ],
-      "seconds": 1.078872499987483
+      "seconds": 0.7599047999829054
     },
     {
       "id": "em-03",
@@ -4345,7 +2911,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.007 < 0.1)."
       ],
-      "seconds": 1.1015167000005022
+      "seconds": 0.6426400999771431
     },
     {
       "id": "em-04",
@@ -4365,7 +2931,7 @@
       "warnings": [
         "No passage passed the relevance cut-off (best 0.041 < 0.1)."
       ],
-      "seconds": 1.0644135000184178
+      "seconds": 0.7948528999695554
     }
   ]
 }

@@ -11,7 +11,7 @@ Arabic and English questions with their answers, sources and timings.
 ## Stack
 | Part | Choice |
 |---|---|
-| LLM | `Qwen2.5-3B-Instruct` Q4_K_M GGUF (Hugging Face) → Ollama model `healthcare-rag-llm` |
+| LLM | `Qwen2.5-3B-Instruct` Q4_K_M GGUF (Hugging Face) → Ollama model `healthcare-rag-llm` (research license: see [deployment notes](docs/DEPLOYMENT.md#7-model-licenses)) |
 | Embeddings | `BAAI/bge-m3` (Arabic + English, cross-lingual) via sentence-transformers |
 | Languages | Arabic and English documents and questions |
 | Vector store | ChromaDB (persistent, on disk) |
@@ -157,7 +157,7 @@ python scripts/search.py "What is the DASH eating plan?"
 python scripts/search.py "ما هو ضغط الدم الطبيعي؟" --language ar
 python scripts/search.py "How do I treat a broken arm?" --show-rejected
 ```
-1. **Vector search** finds the 20 most similar chunks (fast, works across Arabic/English).
+1. **Vector search** finds the 10 most similar chunks (fast, works across Arabic/English).
 2. **Re-ranking** with `BAAI/bge-reranker-v2-m3` (multilingual cross-encoder) reads the question
    and each passage together and scores relevance from 0 to 1.
 3. **Cut-off:** only chunks scoring at least `RERANK_MIN_SCORE` (0.1) are kept, top 5 at most.
@@ -217,6 +217,16 @@ header on every endpoint except `/health`. Requests are handled one at a time on
 [notebooks/demo.ipynb](notebooks/demo.ipynb) is generated and executed by
 `python scripts/build_demo_notebook.py` (needs `pip install -e .[notebook]`), and saved with its
 outputs so GitHub displays real answers.
+
+## Speed, monitoring and deployment
+- `python scripts/benchmark.py` shows where the time goes (model loading, embedding, search,
+  re-ranking, first word, whole answer). Laptops: plug in the charger, since the GPU is heavily
+  limited on battery.
+- Usage is logged without storing question or answer text (`logs/`, deleted after 90 days);
+  see it with `python scripts/usage_report.py` or `GET /stats`.
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): hardware, running as a service, network access,
+  privacy, model licenses (the Qwen2.5-3B answer model is research-only), safe updates, and a
+  go-live checklist.
 
 ## Evaluation
 ```powershell

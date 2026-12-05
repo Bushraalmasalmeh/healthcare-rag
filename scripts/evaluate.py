@@ -38,7 +38,7 @@ def main() -> int:
 
     print("Loading models...")
     answerer = build_answerer()
-    answerer.llm.warm_up()
+    answerer.warm_up()
 
     retrieval, secs = timed(evaluate_retrieval, questions, answerer.retriever)
     print(f"[1/3] retrieval evaluated in {secs:.0f}s")

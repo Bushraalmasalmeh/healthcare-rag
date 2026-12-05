@@ -45,7 +45,7 @@ def main() -> int:
 
     print("Loading models...", flush=True)
     answerer = build_answerer(use_reranker=not args.no_rerank)
-    answerer.llm.warm_up()
+    answerer.warm_up()
 
     if args.question:
         ask(answerer, args.question, args.language)

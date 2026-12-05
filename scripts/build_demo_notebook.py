@@ -30,7 +30,7 @@ from healthcare_rag.generation import build_answerer
 from healthcare_rag.knowledge_base import list_documents
 
 answerer = build_answerer()      # bge-m3 embeddings + bge-reranker-v2-m3 + ChromaDB + Qwen2.5-3B in Ollama
-answerer.llm.warm_up()
+answerer.warm_up()
 
 print("Documents the assistant answers from:")
 for d in list_documents():

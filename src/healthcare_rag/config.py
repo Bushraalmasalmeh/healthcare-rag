@@ -44,13 +44,22 @@ CHUNKS_PATH = DATA_PROCESSED_DIR / "chunks.jsonl"
 RERANKER_MODEL = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
 USE_RERANKER = os.getenv("USE_RERANKER", "true").lower() in ("1", "true", "yes")
 RETRIEVAL_TOP_K = int(os.getenv("RETRIEVAL_TOP_K", "5"))
-RETRIEVAL_CANDIDATE_K = int(os.getenv("RETRIEVAL_CANDIDATE_K", "20"))
+# 10 candidates: same retrieval quality as 20 on the evaluation set (even 5 kept every correct
+# source), about a third less re-ranking time. Raise it if the document collection grows a lot.
+RETRIEVAL_CANDIDATE_K = int(os.getenv("RETRIEVAL_CANDIDATE_K", "10"))
 RERANK_MIN_SCORE = float(os.getenv("RERANK_MIN_SCORE", "0.1"))   # re-ranker relevance, 0..1
 DENSE_MIN_SCORE = float(os.getenv("DENSE_MIN_SCORE", "0.5"))     # cosine similarity, used without re-ranker
 # API (FastAPI). Localhost only by default. Set API_KEY to require an "X-API-Key" header.
 API_HOST = os.getenv("API_HOST", "127.0.0.1")
 API_PORT = int(os.getenv("API_PORT", "8000"))
 API_KEY = os.getenv("API_KEY", "")
+
+# Usage logging (logs/queries-YYYY-MM-DD.jsonl). Privacy by default: question and answer TEXT are
+# never written unless LOG_QUESTIONS=true; questions are identified only by a keyed hash.
+LOG_DIR = BASE_DIR / "logs"
+LOG_QUERIES = os.getenv("LOG_QUERIES", "true").lower() in ("1", "true", "yes")
+LOG_QUESTIONS = os.getenv("LOG_QUESTIONS", "false").lower() in ("1", "true", "yes")
+LOG_RETENTION_DAYS = int(os.getenv("LOG_RETENTION_DAYS", "90"))
 
 # Evaluation: a larger local model judges whether answers are supported by their sources
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", "qwen2.5:7b")

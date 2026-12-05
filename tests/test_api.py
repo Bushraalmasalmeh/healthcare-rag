@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 
 from healthcare_rag.api import create_app
 from healthcare_rag.generation import I_DONT_KNOW, RAGAnswerer
+from healthcare_rag.monitoring import QueryLogger
 
 from test_generation import SOURCES, FakeLLM, FakeRetriever
 
@@ -27,7 +28,8 @@ def make_client(reply="DASH limits sodium to 2,300 mg per day [1].", sources=SOU
     (processed / "manifest.json").write_text(json.dumps([
         {"doc_id": "d1", "source": "doc1.pdf", "title": "DASH", "language": "en", "pages": 2, "chars": 10,
          "warnings": []}]), encoding="utf-8")
-    app = create_app(answerer=RAGAnswerer(retriever, FakeLLM(reply)), api_key=api_key, processed_dir=processed)
+    app = create_app(answerer=RAGAnswerer(retriever, FakeLLM(reply)), api_key=api_key, processed_dir=processed,
+                     logger=QueryLogger(log_dir=tmp_path / "logs", enabled=True))
     return TestClient(app)
 
 
@@ -61,6 +63,15 @@ def test_search_documents_and_health(tmp_path):
     assert health["status"] == "ok" and health["documents"] == 1 and health["passages"] == 2
 
 
+def test_stats_counts_logged_questions_without_text(tmp_path):
+    with make_client(tmp_path=tmp_path) as client:
+        client.post("/ask", json={"question": "How much sodium does DASH allow?"})
+        stats = client.get("/stats").json()
+    assert stats["questions"] == 1 and stats["by_channel"] == {"api": 1}
+    raw = "".join(p.read_text(encoding="utf-8") for p in (tmp_path / "logs").glob("queries-*.jsonl"))
+    assert "sodium" not in raw
+
+
 def test_health_degraded_when_index_empty(tmp_path):
     with make_client(tmp_path=tmp_path, passages=0) as client:
         health = client.get("/health").json()
@@ -89,7 +100,8 @@ def test_llm_failure_returns_503(tmp_path):
 
     retriever = FakeRetriever(SOURCES)
     retriever.store = FakeStore(2)
-    app = create_app(answerer=RAGAnswerer(retriever, BrokenLLM("")), api_key="", processed_dir=tmp_path)
+    app = create_app(answerer=RAGAnswerer(retriever, BrokenLLM("")), api_key="", processed_dir=tmp_path,
+                     logger=QueryLogger(log_dir=tmp_path / "logs", enabled=False))
     with TestClient(app) as client:
         r = client.post("/ask", json={"question": "q"})
     assert r.status_code == 503 and "Ollama" in r.json()["detail"]

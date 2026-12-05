@@ -17,6 +17,7 @@ from healthcare_rag import config
 from healthcare_rag.generation import Answer, build_answerer
 from healthcare_rag.ingestion.arabic import count_arabic
 from healthcare_rag.knowledge_base import list_documents, rebuild_knowledge_base, save_upload
+from healthcare_rag.monitoring import QueryLogger
 
 st.set_page_config(page_title="Health questions | أسئلة صحية", page_icon="🩺", layout="centered",
                    initial_sidebar_state="expanded")
@@ -123,8 +124,13 @@ CITE_RE = re.compile(r"\[(\d+)\]")
 @st.cache_resource(show_spinner="Loading the models. The first start takes about a minute.")
 def get_answerer():
     answerer = build_answerer()
-    answerer.llm.warm_up()
+    answerer.warm_up()
     return answerer
+
+
+@st.cache_resource
+def get_logger() -> QueryLogger:
+    return QueryLogger()   # privacy-safe usage log: no question or answer text by default
 
 
 # ---- rendering helpers -------------------------------------------------------------------
@@ -321,6 +327,7 @@ if question:
             st.stop()
         placeholder.empty()
         render_answer(answer, show_details)
+        get_logger().log(answer, channel="ui")
 
     st.session_state.messages.append({"role": "assistant", "answer": answer})
     st.rerun()   # redraw without the example questions
