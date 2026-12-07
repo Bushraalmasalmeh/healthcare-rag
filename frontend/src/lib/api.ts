@@ -16,6 +16,7 @@ export interface Stats {
   questions: number; first?: string; last?: string; by_channel?: Record<string, number>; by_language?: Record<string, number>
   refused_pct?: number; emergencies?: number; answers_with_warning_pct?: number; warning_counts?: Record<string, number>
   seconds_median?: number; seconds_p95?: number; repeated_questions?: number
+  by_day?: Record<string, number>; sample?: number
 }
 export interface Invite { code: string; role: Role; created: number; expires: number; state: 'valid' | 'used' | 'expired' }
 export interface ResetRequest { id: number; email: string; name: string; created: number; status: 'waiting' | 'approved' }

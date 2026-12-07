@@ -150,4 +150,6 @@ def summarize(records: list[dict]) -> dict:
         "seconds_median": round(statistics.median(totals), 2),
         "seconds_p95": round(totals[min(len(totals) - 1, int(0.95 * len(totals)))], 2),
         "repeated_questions": sum(1 for c in repeats.values() if c > 1),
+        "by_day": dict(sorted(Counter(r["time"][:10] for r in records).items())),
+        "sample": sum(1 for r in records if r.get("demo")),   # made by scripts/seed_demo.py
     }

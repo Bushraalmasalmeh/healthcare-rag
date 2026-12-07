@@ -16,3 +16,4 @@ data/accounts.db*
 data/first-admin-invite.txt
 node_modules/
 frontend/dist/
+data/demo-logins.txt

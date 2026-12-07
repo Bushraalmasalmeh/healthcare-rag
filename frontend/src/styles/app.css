@@ -243,3 +243,9 @@ tr.off td { opacity: .55; }
   .list-row { flex-wrap: wrap; }
   .list-main { flex-basis: 100%; }
 }
+
+.dash-grid .wide3 { grid-column: 1 / -1; }
+.days { margin-top: 14px; }
+.days-bars { display: flex; align-items: flex-end; gap: 3px; height: 150px; border-bottom: 1px solid var(--border); }
+.days-bars i { flex: 1; min-width: 2px; background: var(--teal); border-radius: 4px 4px 0 0; }
+.days-axis { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); }

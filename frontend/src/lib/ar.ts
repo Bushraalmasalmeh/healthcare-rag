@@ -101,4 +101,6 @@ export const AR: Record<string, string> = {
   'Health answers from your clinic’s own guidelines.': 'إجابات صحية من إرشادات عيادتك نفسها.',
   'Add a guideline and ask your first health question': 'أضف مستنداً إرشادياً واسأل سؤالك الصحي الأول',
   'For clinic staff only. Accounts are created by your admin.': 'لموظفي العيادة فقط. الحسابات ينشئها المسؤول.',
+  'Questions per day': 'الأسئلة في كل يوم', 'How busy each day was': 'مدى انشغال كل يوم', 'Includes sample data': 'يتضمن بيانات تجريبية',
+  'made-up questions from the demo script. Remove them with: python scripts/seed_demo.py --clear': 'سؤالاً وهمياً من سكربت العرض. لحذفها: python scripts/seed_demo.py --clear',
 }

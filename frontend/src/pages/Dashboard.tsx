@@ -39,6 +39,26 @@ function Ring({ parts }: { parts: { value: number; color: string }[] }) {
   )
 }
 
+function Days({ byDay, days }: { byDay: Record<string, number>; days: number }) {
+  const list = Array.from({ length: days }, (_, i) => {
+    const d = new Date(); d.setUTCDate(d.getUTCDate() - (days - 1 - i))
+    const key = d.toISOString().slice(0, 10)
+    return { key, n: byDay[key] ?? 0 }
+  })
+  const max = Math.max(1, ...list.map((d) => d.n))
+  return (
+    <div className="days" role="img" aria-label="Questions per day">
+      <div className="days-bars">
+        {list.map((d, i) => (
+          <motion.i key={d.key} title={`${d.key}: ${d.n}`} initial={{ height: 0 }} animate={{ height: `${Math.max(d.n ? 4 : 1, (100 * d.n) / max)}%` }}
+            transition={{ duration: 0.5, delay: Math.min(0.6, i * 0.012), ease }} style={{ opacity: d.n ? 1 : 0.35 }} />
+        ))}
+      </div>
+      <div className="days-axis mono small"><span>{list[0].key}</span><span>max {max}</span><span>{list[list.length - 1].key}</span></div>
+    </div>
+  )
+}
+
 export default function Dashboard() {
   const { t, user } = useApp()
   const [days, setDays] = useState(30)
@@ -69,6 +89,7 @@ export default function Dashboard() {
         <div className="seg3" role="group">{RANGES.map((d) => <button key={d} aria-pressed={days === d} onClick={() => setDays(d)}>{d} {t('days')}</button>)}</div>
       </div>
       {error && <div className="note bad">{error}</div>}
+      {!!stats?.sample && <div className="note" role="status" style={{ marginBottom: 14 }}>{t('Includes sample data')}: {stats.sample} {t('made-up questions from the demo script. Remove them with: python scripts/seed_demo.py --clear')}</div>}
       <div className="kpis">
         <div className="card kpi"><span>{t('Questions')}</span><b>{stats ? n : '–'}</b><small>{t('in the last')} {days} {t('days')}</small></div>
         <div className="card kpi"><span>{t('Typical answer time')}</span><b>{stats?.seconds_median != null ? `${stats.seconds_median} s` : '–'}</b><small>{stats?.seconds_p95 != null ? `${t('slowest 5%')}: ${stats.seconds_p95} s` : t('no answers yet')}</small></div>
@@ -79,6 +100,10 @@ export default function Dashboard() {
         <div className="card empty"><span className="keytile"><Icon name="grid" size={22} /></span><h3>{t('No questions in this period')}</h3><p>{t('Numbers appear here after people start asking.')}</p></div>
       ) : stats && (
         <div className="dash-grid">
+          <div className="card wide3">
+            <h3>{t('Questions per day')}</h3><p className="hint">{t('How busy each day was')}</p>
+            <Days byDay={stats.by_day ?? {}} days={days} />
+          </div>
           <div className="card">
             <h3>{t('Answer quality')}</h3><p className="hint">{t('How well the documents covered each question')}</p>
             <div className="ring-row">
