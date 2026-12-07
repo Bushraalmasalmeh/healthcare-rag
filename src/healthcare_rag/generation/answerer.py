@@ -114,16 +114,20 @@ class RAGAnswerer:
             self.llm.warm_up()
 
     def answer(self, question: str, language_filter: str | None = None,
-               on_token: Callable[[str], None] | None = None) -> Answer:
+               on_token: Callable[[str], None] | None = None,
+               on_notice: Callable[[str], None] | None = None) -> Answer:
         """Answer a question. on_token receives the answer text as it streams (for UIs).
 
         If the question looks like an emergency, Answer.emergency is True and the urgent-care
-        notice (Answer.safety_notice) is streamed first. Answer.text holds only the answer.
+        notice (Answer.safety_notice) is sent first: to on_notice when given (so a UI can show it
+        separately), otherwise streamed through on_token. Answer.text holds only the answer.
         """
         start = time.perf_counter()
         language = question_language(question)
         emergency = detect_emergency(question)
-        if emergency and on_token:
+        if emergency and on_notice:
+            on_notice(EMERGENCY_NOTICE[language])
+        elif emergency and on_token:
             on_token(EMERGENCY_NOTICE[language] + "\n\n")
         retrieval = self.retriever.retrieve(question, language=language_filter)
         retrieved_at = time.perf_counter()

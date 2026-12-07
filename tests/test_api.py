@@ -40,7 +40,8 @@ def test_ask_returns_answer_with_citations(tmp_path):
     body = r.json()
     assert body["answer"] == "DASH limits sodium to 2,300 mg per day [1]."
     assert body["refused"] is False and body["emergency"] is False and body["language"] == "en"
-    assert body["citations"] == [{"number": 1, "source": "doc1.pdf", "pages": "1", "relevance": 0.9,
+    assert body["citations"] == [{"number": 1, "source": "doc1.pdf", "title": "T", "pages": "1", "relevance": 0.9,
+                                  "match": "strong", "language": "en",
                                   "excerpt": SOURCES[0].text}]
     assert body["disclaimer"]
 

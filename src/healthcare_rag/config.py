@@ -53,6 +53,12 @@ DENSE_MIN_SCORE = float(os.getenv("DENSE_MIN_SCORE", "0.5"))     # cosine simila
 API_HOST = os.getenv("API_HOST", "127.0.0.1")
 API_PORT = int(os.getenv("API_PORT", "8000"))
 API_KEY = os.getenv("API_KEY", "")
+# The web interface served by the API at "/": the built React app. Build it with "npm run build" in frontend/.
+WEB_DIR = BASE_DIR / "frontend" / "dist"
+# Staff accounts for the web interface (SQLite). Set ACCOUNTS=false to run without sign-in.
+ACCOUNTS_ENABLED = os.getenv("ACCOUNTS", "true").lower() in ("1", "true", "yes")
+ACCOUNTS_DB = Path(os.getenv("ACCOUNTS_DB", BASE_DIR / "data" / "accounts.db"))
+FIRST_ADMIN_FILE = BASE_DIR / "data" / "first-admin-invite.txt"
 
 # Usage logging (logs/queries-YYYY-MM-DD.jsonl). Privacy by default: question and answer TEXT are
 # never written unless LOG_QUESTIONS=true; questions are identified only by a keyed hash.

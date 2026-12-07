@@ -1,5 +1,5 @@
 @echo off
-REM Double-click to start the Healthcare RAG HTTP API (docs open at http://127.0.0.1:8000/docs).
+REM Double-click to start Marjaa: the website at http://127.0.0.1:8000 (API docs at /docs).
 cd /d "%~dp0"
 
 if not exist ".venv\Scripts\python.exe" (
@@ -16,8 +16,8 @@ if errorlevel 1 (
 )
 
 ".venv\Scripts\python.exe" scripts\update_index.py || goto :error
-echo Starting the API at http://127.0.0.1:8000 (interactive docs: /docs) ...
-start "" http://127.0.0.1:8000/docs
+echo Starting Marjaa at http://127.0.0.1:8000 ^(the page opens once the models have loaded, about a minute^) ...
+start "" http://127.0.0.1:8000/
 ".venv\Scripts\python.exe" scripts\serve_api.py
 goto :eof
 

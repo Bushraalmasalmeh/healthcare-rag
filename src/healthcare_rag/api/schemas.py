@@ -15,9 +15,29 @@ class AskRequest(BaseModel):
 class Citation(BaseModel):
     number: int = Field(..., description="The [n] marker used in the answer text")
     source: str = Field(..., description="Document file name")
+    title: str = Field("", description="Document title")
     pages: str = Field(..., description="Page or page range, e.g. '3' or '3-4'")
     relevance: float = Field(..., description="Relevance of the passage to the question, 0 to 1")
+    match: Literal["strong", "partial", "weak"] = Field(
+        "strong", description="Relevance in plain words: strong >= 0.5, partial >= LOW_CONFIDENCE_SCORE, else weak")
+    language: str = ""
     excerpt: str
+
+
+class Candidate(BaseModel):
+    source: str
+    pages: str
+    rerank: float | None
+    vector: float
+    used: bool
+
+
+class AnswerDetails(BaseModel):
+    """How the answer was found (shown when the user asks for it)."""
+    seconds: dict[str, float]
+    reranked: bool
+    cut_off: float
+    candidates: list[Candidate]
 
 
 class AskResponse(BaseModel):
@@ -31,6 +51,20 @@ class AskResponse(BaseModel):
     warnings: list[str]
     disclaimer: str
     seconds: float
+    details: AnswerDetails | None = None
+
+
+class UploadResultItem(BaseModel):
+    filename: str
+    status: Literal["added", "duplicate", "rejected"]
+    message: str
+    warnings: list[str] = []
+
+
+class UploadResponse(BaseModel):
+    results: list[UploadResultItem]
+    documents: int = Field(..., description="Documents in use after the upload")
+    passages: int
 
 
 class SearchRequest(BaseModel):

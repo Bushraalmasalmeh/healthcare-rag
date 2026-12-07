@@ -26,7 +26,8 @@ AI Model/
 ├── .env.example              # copy to .env to override settings
 ├── setup.bat / setup.ps1     # one-click setup (Windows)
 ├── run.bat                   # one-click start: builds index if needed, opens the chat
-├── run_api.bat               # one-click start of the HTTP API (docs at /docs)
+├── run_api.bat               # one-click start of the website and HTTP API (port 8000)
+├── frontend/                 # the website (React + TypeScript + Motion), built into frontend/dist
 ├── notebooks/demo.ipynb      # demo with saved outputs (readable on GitHub)
 ├── .streamlit/config.toml    # local-only server, no usage statistics
 ├── ollama/
@@ -195,10 +196,25 @@ another language can be imprecise (e.g. "salt" instead of "sodium"). These answe
 low-confidence warning, and any number in an answer that does not appear in its sources is
 flagged.
 
+## Website (Marjaa)
+The staff website is served by the same server as the API. Double-click `run_api.bat` and
+wait about a minute for the models to load; the page opens at http://127.0.0.1:8000.
+
+- **Build:** `setup.bat` builds it when Node.js 20+ is installed. After changing anything in
+  `frontend/`, run `npm run build` there (first time: `npm ci`).
+- **First sign-in:** on first start the server writes a one-time admin invite code to
+  `data/first-admin-invite.txt`. Open the site, choose "Join with invite code" and use it.
+  After that the admin creates invite codes for other staff on the Users page.
+- **No mail server:** a forgotten password is a request the admin approves, which gives a
+  one-time code to pass on in person.
+- **Privacy:** question history is kept in the browser only; the server stores counts and
+  timings, never question text.
+- Set `ACCOUNTS=false` in `.env` to run without sign-in.
+
 ## HTTP API
 Other applications can use the assistant over HTTP. Double-click `run_api.bat`, or:
 ```powershell
-python scripts/serve_api.py        # http://127.0.0.1:8000, interactive docs at /docs
+python scripts/serve_api.py        # website at http://127.0.0.1:8000, interactive docs at /docs
 ```
 | Endpoint | What it does |
 |---|---|

@@ -40,6 +40,18 @@ if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) {
 Write-Step "Installing project dependencies"
 Invoke-Native $VenvPython @("-m", "pip", "install", "-r", "requirements.txt", "-q")
 
+Write-Step "Building the website (frontend)"
+if (Get-Command npm -ErrorAction SilentlyContinue) {
+    Push-Location (Join-Path $PSScriptRoot "frontend")
+    try {
+        Invoke-Native "npm.cmd" @("ci", "--no-audit", "--no-fund")
+        Invoke-Native "npm.cmd" @("run", "build")
+    } finally { Pop-Location }
+} else {
+    Write-Host "Node.js not found, so the website was not built. The chat (run.bat) and the API still work." -ForegroundColor Yellow
+    Write-Host "For the website: install Node.js 20+ from https://nodejs.org and run setup again."
+}
+
 Write-Step "Preparing .env"
 if (-not (Test-Path ".env")) { Copy-Item ".env.example" ".env"; Write-Host "Created .env from .env.example" }
 
