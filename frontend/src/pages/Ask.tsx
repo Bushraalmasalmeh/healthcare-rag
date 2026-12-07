@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { api, askStream, ApiError, type Answer, type Citation, type DocInfo, type UploadResult } from '../lib/api'
+import { api, askStream, ApiError, docUrl, mineUrl, type Answer, type Citation, type DocInfo, type UploadResult } from '../lib/api'
 import { ago, loadHistory, saveToHistory, useApp, type HistoryItem } from '../lib/store'
 import { Icon, ease } from '../lib/ui'
 
@@ -41,7 +41,8 @@ function closestLine(excerpt: string, sentence: string) {
 function AskBox({ onAsk, busy, compact, filter, setFilter, onFiles }: {
   onAsk: (q: string) => void; busy: boolean; compact?: boolean; filter: '' | 'ar' | 'en'; setFilter: (f: '' | 'ar' | 'en') => void; onFiles: (f: File[]) => void
 }) {
-  const { t, lang } = useApp()
+  const { t, lang, user, accounts } = useApp()
+  const canUpload = !accounts || user?.role === 'admin'
   const [q, setQ] = useState('')
   const file = useRef<HTMLInputElement>(null)
   const submit = (e: FormEvent) => { e.preventDefault(); if (q.trim() && !busy) { onAsk(q.trim()); setQ('') } }
@@ -58,7 +59,7 @@ function AskBox({ onAsk, busy, compact, filter, setFilter, onFiles }: {
             <select value={filter} onChange={(e) => setFilter(e.target.value as '' | 'ar' | 'en')} aria-label={t('Answer from')}>
               <option value="">{t('All documents')}</option><option value="en">{t('English documents')}</option><option value="ar">{t('Arabic documents')}</option>
             </select></label>
-          <button type="button" className="chip" onClick={() => file.current?.click()}><Icon name="up" size={15} /> {t('Upload a PDF')}</button>
+          <button type="button" className="chip" onClick={() => file.current?.click()}><Icon name="up" size={15} /> {t(canUpload ? 'Upload a PDF' : 'Add my own file')}</button>
           <input ref={file} type="file" accept=".pdf,.docx,.txt,.md" multiple hidden onChange={(e) => { if (e.target.files?.length) onFiles([...e.target.files]); e.target.value = '' }} />
         </div>
       )}
@@ -84,7 +85,9 @@ function Evidence({ answer, active, setActive, sentence }: { answer: Answer; act
           <AnimatePresence mode="wait">
             <motion.div key={c.number} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.18, ease }}>
               <div className="ev-file"><span className="fi"><Icon name="file" size={22} /></span>
-                <div><b dir="auto">{c.title || c.source}</b><span className="mono" dir="ltr">{c.source} · {t(c.pages.includes('-') ? 'Pages' : 'Page')} {c.pages}</span></div></div>
+                <div><b dir="auto">{c.title || c.source}</b><span className="mono" dir="ltr">{c.source} · {t(c.pages.includes('-') ? 'Pages' : 'Page')} {c.pages}</span>
+                  <a className="doc-open" href={c.private && c.doc_id ? mineUrl(c.doc_id, c.source, c.pages) : docUrl(c.source, c.pages)} target="_blank" rel="noopener">{t('Open at this page')}</a>
+                  {c.private && <span className="pill neu" style={{ justifySelf: 'start' }}>{t('Your private file')}</span>}</div></div>
               <div className="ev-match"><span className={`pill ${MATCH[c.match][0]}`}>{t(MATCH[c.match][1])}</span>
                 <div className="meter" aria-hidden="true"><motion.i initial={{ width: 0 }} animate={{ width: `${Math.round(c.relevance * 100)}%` }} transition={{ duration: 0.5, ease }} /></div>
                 <span className="mono small">{Math.round(c.relevance * 100)}%</span></div>
@@ -167,7 +170,7 @@ function AnswerView({ answer, onNew }: { answer: Answer; onNew: () => void }) {
 }
 
 export default function Ask() {
-  const { t, user, lang } = useApp()
+  const { t, user, lang, accounts } = useApp()
   const [params, setParams] = useSearchParams()
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' })
   const [filter, setFilter] = useState<'' | 'ar' | 'en'>('')
@@ -207,7 +210,8 @@ export default function Ask() {
   const reset = () => { if (params.get('h')) setParams({}, { replace: true }); setPhase({ kind: 'idle' }) }
   const onFiles = async (files: File[]) => {
     setUpload({ busy: true, results: [], error: '' })
-    try { const r = await api.upload(files); setUpload({ busy: false, results: r.results, error: '' }); refresh() }
+    const shared = !accounts || user?.role === 'admin'      // staff files stay private to them
+    try { const r = await (shared ? api.upload(files) : api.uploadMine(files)); setUpload({ busy: false, results: r.results, error: '' }); refresh() }
     catch (e) { setUpload({ busy: false, results: [], error: e instanceof ApiError ? e.message : t('The upload failed. Try again.') }) }
   }
 
@@ -229,7 +233,7 @@ export default function Ask() {
           <AnimatePresence>
             {(upload.busy || upload.results.length > 0 || upload.error) && (
               <motion.div className="card upload-state" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
-                {upload.busy && <div className="row"><span className="spin" /> {t('Reading the file and adding it to your documents. This can take a minute.')}</div>}
+                {upload.busy && <div className="row"><span className="spin" /> {t(!accounts || user?.role === 'admin' ? 'Reading the file and adding it to your documents. This can take a minute.' : 'Reading the file and adding it to your private files. Only you can ask about it.')}</div>}
                 {upload.error && <div className="err">{upload.error}</div>}
                 {upload.results.map((r) => (
                   <div className="row" key={r.filename}><Icon name="file" /><b dir="ltr">{r.filename}</b>
@@ -241,7 +245,7 @@ export default function Ask() {
           </AnimatePresence>
           {docs && docs.length === 0 && (
             <div className="card empty"><span className="keytile"><Icon name="up" size={22} /></span><h3>{t('Add your first document')}</h3>
-              <p>{t('Marjaa can only answer from documents you upload. Start with one PDF.')}</p></div>
+              <p>{t(user?.role === 'staff' ? 'There are no documents yet. Ask your admin to add some.' : 'Marjaa can only answer from documents you upload. Start with one PDF.')}</p></div>
           )}
           {recent.length > 0 && (
             <section className="card recent">

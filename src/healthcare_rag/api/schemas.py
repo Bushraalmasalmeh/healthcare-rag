@@ -22,6 +22,8 @@ class Citation(BaseModel):
         "strong", description="Relevance in plain words: strong >= 0.5, partial >= LOW_CONFIDENCE_SCORE, else weak")
     language: str = ""
     excerpt: str
+    private: bool = Field(False, description="True when the source is one of the asker's own private files")
+    doc_id: str = ""
 
 
 class Candidate(BaseModel):
@@ -93,6 +95,10 @@ class DocumentInfo(BaseModel):
     language: str
     pages: int
     warnings: list[str] = []
+
+
+class MyDocument(DocumentInfo):
+    doc_id: str
 
 
 class HealthResponse(BaseModel):

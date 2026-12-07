@@ -28,7 +28,9 @@ def make_client(reply="DASH limits sodium to 2,300 mg per day [1].", sources=SOU
     (processed / "manifest.json").write_text(json.dumps([
         {"doc_id": "d1", "source": "doc1.pdf", "title": "DASH", "language": "en", "pages": 2, "chars": 10,
          "warnings": []}]), encoding="utf-8")
-    app = create_app(answerer=RAGAnswerer(retriever, FakeLLM(reply)), api_key=api_key, processed_dir=processed,
+    raw = tmp_path / "raw"
+    raw.mkdir(exist_ok=True)
+    app = create_app(answerer=RAGAnswerer(retriever, FakeLLM(reply)), api_key=api_key, processed_dir=processed, raw_dir=raw,
                      logger=QueryLogger(log_dir=tmp_path / "logs", enabled=True))
     return TestClient(app)
 
@@ -42,7 +44,7 @@ def test_ask_returns_answer_with_citations(tmp_path):
     assert body["refused"] is False and body["emergency"] is False and body["language"] == "en"
     assert body["citations"] == [{"number": 1, "source": "doc1.pdf", "title": "T", "pages": "1", "relevance": 0.9,
                                   "match": "strong", "language": "en",
-                                  "excerpt": SOURCES[0].text}]
+                                  "excerpt": SOURCES[0].text, "private": False, "doc_id": ""}]
     assert body["disclaimer"]
 
 
@@ -106,3 +108,15 @@ def test_llm_failure_returns_503(tmp_path):
     with TestClient(app) as client:
         r = client.post("/ask", json={"question": "q"})
     assert r.status_code == 503 and "Ollama" in r.json()["detail"]
+
+
+def test_document_file_serves_only_listed_documents(tmp_path):
+    with make_client(tmp_path=tmp_path) as client:
+        (tmp_path / "raw" / "doc1.pdf").write_bytes(b"%PDF-1.4 test")
+        (tmp_path / "raw" / "secret.txt").write_text("not a listed document", encoding="utf-8")
+        listed = client.get("/documents/file/doc1.pdf")
+        unlisted = client.get("/documents/file/secret.txt")
+        outside = client.get("/documents/file/..%2Fprocessed%2Fmanifest.json")
+    assert listed.status_code == 200 and listed.content == b"%PDF-1.4 test"
+    assert listed.headers["content-disposition"].startswith("inline")
+    assert unlisted.status_code == 404 and outside.status_code == 404

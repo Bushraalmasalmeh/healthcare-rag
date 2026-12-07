@@ -88,7 +88,9 @@ class Retriever:
             self.reranker.score("warm up", ["warm up passage"])
 
     def retrieve(self, query: str, top_k: int | None = None, language: str | None = None,
-                 doc_ids: list[str] | None = None) -> RetrievalResult:
+                 doc_ids: list[str] | None = None, owner: int | None = None) -> RetrievalResult:
+        """owner: a user id. Their private files are searched as well as the shared documents.
+        Without it (scripts, the API key, the Streamlit chat) only shared documents are searched."""
         query = query.strip()
         if not query:
             raise ValueError("query is empty")
@@ -96,6 +98,9 @@ class Retriever:
         n_candidates = max(self.candidate_k, top_k) if self.reranker else top_k
 
         hits = self.store.search(query, self.embedder, k=n_candidates, where=build_where(language, doc_ids))
+        if owner is not None:
+            hits += self.store.search_private(query, self.embedder, owner, k=n_candidates,
+                                              where=build_where(language, doc_ids))
         candidates = [RetrievedChunk(h.chunk_id, h.text, h.metadata, h.score) for h in hits]
 
         if self.reranker and candidates:

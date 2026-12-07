@@ -44,6 +44,8 @@ def test_staff_cannot_use_admin_pages_and_weak_passwords_are_refused(tmp_path):
         assert join(staff, code, "s@clinic.test").json()["role"] == "staff"
         assert staff.get("/admin/users").status_code == 403
         assert staff.get("/stats").status_code == 403
+        note = {"files": ("note.txt", b"Staff must not be able to add this.", "text/plain")}
+        assert staff.post("/documents", files=note).status_code == 403      # the shared library is admin-only
         assert staff.post("/ask", json={"question": "sodium?"}).status_code == 200
         assert len(admin.get("/admin/users").json()) == 2
 

@@ -103,4 +103,13 @@ export const AR: Record<string, string> = {
   'For clinic staff only. Accounts are created by your admin.': 'لموظفي العيادة فقط. الحسابات ينشئها المسؤول.',
   'Questions per day': 'الأسئلة في كل يوم', 'How busy each day was': 'مدى انشغال كل يوم', 'Includes sample data': 'يتضمن بيانات تجريبية',
   'made-up questions from the demo script. Remove them with: python scripts/seed_demo.py --clear': 'سؤالاً وهمياً من سكربت العرض. لحذفها: python scripts/seed_demo.py --clear',
+  'Open document': 'فتح المستند', 'Open at this page': 'فتح عند هذه الصفحة',
+  'Marjaa answers only from these files. Your admin chooses which documents are here.': 'مرجع يجيب من هذه الملفات فقط. المسؤول هو من يختار المستندات الموجودة هنا.',
+  'There are no documents yet. Ask your admin to add some.': 'لا توجد مستندات بعد. اطلب من المسؤول إضافتها.',
+  'My private files': 'ملفاتي الخاصة', 'Add a private file': 'إضافة ملف خاص', 'Only you': 'لك وحدك', 'Open': 'فتح',
+  'Only you can ask about and open these. They are not added to the clinic documents, and nobody else’s answers use them.': 'أنت وحدك من يسأل عن هذه الملفات ويفتحها. لا تُضاف إلى مستندات العيادة ولا تُستخدم في إجابات أي شخص آخر.',
+  'You have no private files yet. PDF, Word, TXT or Markdown, up to 50 MB each.': 'لا توجد لديك ملفات خاصة بعد. PDF أو Word أو TXT أو Markdown، حتى 50 م.ب للملف.',
+  'Remove this file? It will no longer be used in your answers.': 'حذف هذا الملف؟ لن يُستخدم بعد الآن في إجاباتك.',
+  'Clinic documents': 'مستندات العيادة', 'Add my own file': 'إضافة ملف خاص بي', 'Your private file': 'ملفك الخاص',
+  'Reading the file and adding it to your private files. Only you can ask about it.': 'جارٍ قراءة الملف وإضافته إلى ملفاتك الخاصة. أنت وحدك من يسأل عنه.',
 }

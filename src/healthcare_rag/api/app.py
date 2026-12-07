@@ -27,9 +27,11 @@ from fastapi.staticfiles import StaticFiles
 from healthcare_rag import config
 from healthcare_rag.generation import Answer, RAGAnswerer
 from healthcare_rag.knowledge_base import list_documents, rebuild_knowledge_base, save_upload
+from healthcare_rag.private_docs import add_private, list_private, private_file, remove_private
 from healthcare_rag.monitoring import QueryLogger, read_records, summarize
 
 from .accounts import COOKIE, Accounts, build_router
+from .schemas import MyDocument
 from .schemas import (AnswerDetails, AskRequest, AskResponse, Candidate, Citation, DocumentInfo, HealthResponse,
                       SearchHit, SearchRequest, SearchResponse, UploadResponse, UploadResultItem)
 
@@ -59,7 +61,8 @@ def answer_response(answer: Answer) -> AskResponse:
         emergency=answer.emergency, safety_notice=answer.safety_notice,
         citations=[Citation(number=n, source=c.metadata["source"], title=c.metadata.get("title", ""),
                             pages=_pages(c.metadata), relevance=round(c.score, 4), match=match_level(c.score),
-                            language=c.metadata.get("language", ""), excerpt=c.text)
+                            language=c.metadata.get("language", ""), excerpt=c.text,
+                            private=c.metadata.get("owner") is not None, doc_id=c.metadata.get("doc_id", ""))
                    for n, c in answer.cited_sources],
         warnings=[w for w in answer.warnings if not (answer.refused and w.startswith("No passage"))],
         disclaimer=answer.disclaimer, seconds=round(answer.timings.get("total_s", 0.0), 2),
@@ -70,7 +73,8 @@ def answer_response(answer: Answer) -> AskResponse:
 def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
                processed_dir: Path = config.DATA_PROCESSED_DIR, logger: QueryLogger | None = None,
                raw_dir: Path = config.DATA_RAW_DIR, index_dir: Path = config.VECTORSTORE_DIR,
-               web_dir: Path = config.WEB_DIR, accounts_db: Path | None = None) -> FastAPI:
+               web_dir: Path = config.WEB_DIR, accounts_db: Path | None = None,
+               private_dir: Path = config.PRIVATE_DIR) -> FastAPI:
     """Build the app. Tests pass a ready answerer; normally the real models load at startup.
 
     With accounts_db set, people must sign in (staff accounts, see accounts.py); the API key, if
@@ -113,7 +117,7 @@ def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
             raise HTTPException(status_code=401, detail="Missing or wrong X-API-Key header.")
 
     def require_admin(request: Request, x_api_key: str | None = Header(None)):
-        """Usage numbers are for admins (or the API key)."""
+        """Usage numbers and adding documents are for admins (or the API key)."""
         if accounts is not None and not _key_ok(x_api_key):
             user = accounts.user_for(request.cookies.get(COOKIE))
             if not user:
@@ -125,6 +129,18 @@ def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
 
     if accounts is not None:
         app.include_router(build_router(accounts)[0])
+
+    def mine(request: Request) -> dict:
+        """{'owner': user id} for a signed-in person, so their private files are searched too."""
+        user = accounts.user_for(request.cookies.get(COOKIE)) if accounts is not None else None
+        return {"owner": user["id"]} if user else {}
+
+    def require_user(request: Request) -> dict:
+        """Private files belong to an account, so they need a signed-in person (not the API key)."""
+        user = accounts.user_for(request.cookies.get(COOKIE)) if accounts is not None else None
+        if not user:
+            raise HTTPException(status_code=401, detail="Sign in first.")
+        return user
     app.state.accounts = accounts
 
     def get_answerer(request: Request) -> RAGAnswerer:
@@ -179,7 +195,7 @@ def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
         a = get_answerer(request)
         with request.app.state.lock:
             try:
-                answer = a.answer(body.question, language_filter=body.source_language)
+                answer = a.answer(body.question, language_filter=body.source_language, **mine(request))
             except Exception as exc:   # most often: Ollama is not running
                 raise HTTPException(status_code=503, detail=f"The answer could not be generated: {exc}") from exc
         logger.log(answer, channel="api")
@@ -194,13 +210,14 @@ def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
         a = get_answerer(request)
         lock = request.app.state.lock
         events: queue.Queue = queue.Queue()
+        own = mine(request)
 
         def work() -> None:
             try:
                 with lock:
                     answer = a.answer(body.question, language_filter=body.source_language,
                                       on_token=lambda t: events.put({"type": "token", "text": t}),
-                                      on_notice=lambda t: events.put({"type": "notice", "text": t}))
+                                      on_notice=lambda t: events.put({"type": "notice", "text": t}), **own)
                 logger.log(answer, channel="web")
                 events.put({"type": "done", "answer": answer_response(answer).model_dump()})
             except Exception as exc:   # most often: Ollama is not running
@@ -222,7 +239,7 @@ def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
         """Find the most relevant passages without generating an answer."""
         a = get_answerer(request)
         with request.app.state.lock:
-            result = a.retriever.retrieve(body.query, top_k=body.k, language=body.source_language)
+            result = a.retriever.retrieve(body.query, top_k=body.k, language=body.source_language, **mine(request))
         return SearchResponse(query=result.query, hits=[
             SearchHit(source=c.metadata["source"], pages=_pages(c.metadata), language=c.metadata.get("language", ""),
                       relevance=round(c.score, 4), vector_similarity=round(c.dense_score, 4), text=c.text)
@@ -236,8 +253,17 @@ def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
         return [DocumentInfo(source=d["source"], title=d["title"], language=d["language"], pages=d["pages"],
                              warnings=d.get("warnings", [])) for d in list_documents(processed_dir)]
 
+    @app.get("/documents/file/{name}", tags=["documents"], dependencies=[Depends(require_key)])
+    def document_file(name: str) -> FileResponse:
+        """The original file of one document, to read in the browser."""
+        known = {d["source"] for d in list_documents(processed_dir)}   # only listed documents: no path tricks
+        path = raw_dir / name
+        if name not in known or not path.is_file():
+            raise HTTPException(status_code=404, detail="This document's file was not found.")
+        return FileResponse(path, filename=name, content_disposition_type="inline")
+
     @app.post("/documents", response_model=UploadResponse, tags=["documents"],
-              dependencies=[Depends(require_key)])
+              dependencies=[Depends(require_admin)])   # the library is shared, so only admins add to it
     def upload(request: Request, files: list[UploadFile] = File(...)) -> UploadResponse:
         """Add PDF, DOCX, TXT or MD files (Arabic or English, up to 50 MB each). Each file is checked:
         unsupported or text-less files are refused, duplicates skipped. The knowledge base is then
@@ -260,5 +286,53 @@ def create_app(answerer: RAGAnswerer | None = None, api_key: str | None = None,
                                        processed_dir=processed_dir, index_dir=index_dir)
         return UploadResponse(results=results, documents=len(list_documents(processed_dir)),
                               passages=store.count() if store is not None else 0)
+
+    # ---- private files: one person's own documents, searched only for their questions ----------
+    def _models(request: Request):
+        retriever = get_answerer(request).retriever
+        store, embedder = getattr(retriever, "store", None), getattr(retriever, "embedder", None)
+        if store is None or embedder is None or not hasattr(store, "add_private"):
+            raise HTTPException(status_code=503, detail="Private files are not available on this server.")
+        return store, embedder
+
+    @app.get("/documents/mine", response_model=list[MyDocument], tags=["documents"])
+    def my_documents(user: dict = Depends(require_user)) -> list[MyDocument]:
+        """The signed-in person's own private files."""
+        return [MyDocument(doc_id=d["doc_id"], source=d["source"], title=d["title"], language=d["language"],
+                           pages=d["pages"], warnings=d.get("warnings", [])) for d in list_private(private_dir, user["id"])]
+
+    @app.post("/documents/mine", response_model=UploadResponse, tags=["documents"])
+    def upload_mine(request: Request, files: list[UploadFile] = File(...),
+                    user: dict = Depends(require_user)) -> UploadResponse:
+        """Add files only the signed-in person can ask about and open. The shared library is not changed."""
+        store, embedder = _models(request)
+        results = []
+        for f in files:
+            data = f.file.read(MAX_UPLOAD_BYTES + 1)
+            if len(data) > MAX_UPLOAD_BYTES:
+                results.append(UploadResultItem(filename=f.filename or "file", status="rejected",
+                                                message="Larger than 50 MB."))
+                continue
+            with request.app.state.lock:       # embedding uses the GPU
+                r = add_private(private_dir, user["id"], f.filename or "document", data, store, embedder,
+                                shared_raw=raw_dir)
+            results.append(UploadResultItem(filename=r.filename, status=r.status, message=r.message,
+                                            warnings=r.warnings))
+        return UploadResponse(results=results, documents=len(list_private(private_dir, user["id"])),
+                              passages=store.count_private(user["id"]))
+
+    @app.get("/documents/mine/{doc_id}/file", tags=["documents"])
+    def my_document_file(doc_id: str, user: dict = Depends(require_user)) -> FileResponse:
+        path = private_file(private_dir, user["id"], doc_id)
+        if path is None:      # also the answer for someone else's file: it does not exist for you
+            raise HTTPException(status_code=404, detail="This file was not found.")
+        return FileResponse(path, filename=path.name, content_disposition_type="inline")
+
+    @app.delete("/documents/mine/{doc_id}", tags=["documents"])
+    def remove_mine(doc_id: str, request: Request, user: dict = Depends(require_user)) -> dict:
+        store, _ = _models(request)
+        if not remove_private(private_dir, user["id"], doc_id, store):
+            raise HTTPException(status_code=404, detail="This file was not found.")
+        return {"removed": doc_id}
 
     return app

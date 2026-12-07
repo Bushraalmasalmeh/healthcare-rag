@@ -15,7 +15,7 @@ class FakeRetriever:
         self.chunks = chunks
         self.calls = 0
 
-    def retrieve(self, query, top_k=None, language=None, doc_ids=None):
+    def retrieve(self, query, top_k=None, language=None, doc_ids=None, owner=None):
         self.calls += 1
         return RetrievalResult(query, list(self.chunks), reranked=True, min_score=0.1)
 

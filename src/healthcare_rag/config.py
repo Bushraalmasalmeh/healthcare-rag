@@ -58,6 +58,8 @@ WEB_DIR = BASE_DIR / "frontend" / "dist"
 # Staff accounts for the web interface (SQLite). Set ACCOUNTS=false to run without sign-in.
 ACCOUNTS_ENABLED = os.getenv("ACCOUNTS", "true").lower() in ("1", "true", "yes")
 ACCOUNTS_DB = Path(os.getenv("ACCOUNTS_DB", BASE_DIR / "data" / "accounts.db"))
+# Files one person adds for their own questions only (never part of the shared library)
+PRIVATE_DIR = BASE_DIR / "data" / "private"
 FIRST_ADMIN_FILE = BASE_DIR / "data" / "first-admin-invite.txt"
 
 # Usage logging (logs/queries-YYYY-MM-DD.jsonl). Privacy by default: question and answer TEXT are

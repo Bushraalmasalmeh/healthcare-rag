@@ -115,7 +115,7 @@ class RAGAnswerer:
 
     def answer(self, question: str, language_filter: str | None = None,
                on_token: Callable[[str], None] | None = None,
-               on_notice: Callable[[str], None] | None = None) -> Answer:
+               on_notice: Callable[[str], None] | None = None, owner: int | None = None) -> Answer:
         """Answer a question. on_token receives the answer text as it streams (for UIs).
 
         If the question looks like an emergency, Answer.emergency is True and the urgent-care
@@ -129,7 +129,9 @@ class RAGAnswerer:
             on_notice(EMERGENCY_NOTICE[language])
         elif emergency and on_token:
             on_token(EMERGENCY_NOTICE[language] + "\n\n")
-        retrieval = self.retriever.retrieve(question, language=language_filter)
+        # owner: also search that person's private files (never anyone else's)
+        mine = {"owner": owner} if owner is not None else {}
+        retrieval = self.retriever.retrieve(question, language=language_filter, **mine)
         retrieved_at = time.perf_counter()
         timings = {"retrieval_s": retrieved_at - start}
 

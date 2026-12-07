@@ -209,6 +209,11 @@ wait about a minute for the models to load; the page opens at http://127.0.0.1:8
   one-time code to pass on in person.
 - **Privacy:** question history is kept in the browser only; the server stores counts and
   timings, never question text.
+- **Who adds documents:** only admins add to the shared clinic documents. Everyone can open them.
+- **Private files:** each person can add files only they can ask about and open (Documents → My private files).
+  They are stored in `data/private/<user id>/` and indexed separately, so other people's answers never use them.
+- **Demo data:** `python scripts/seed_demo.py` makes a demo admin and staff account and sample usage for the
+  dashboard (`--clear` removes them).
 - Set `ACCOUNTS=false` in `.env` to run without sign-in.
 
 ## HTTP API

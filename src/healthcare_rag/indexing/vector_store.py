@@ -103,3 +103,68 @@ class VectorStore:
             for cid, doc, meta, dist in zip(result["ids"][0], result["documents"][0],
                                             result["metadatas"][0], result["distances"][0])
         ]
+
+    # ---- private passages (see healthcare_rag/private_docs.py) ----------------------------
+    # A separate collection: rebuild() above never touches it, and every passage carries the
+    # owner's user id so a search can be limited to one person.
+    @property
+    def _private_name(self) -> str:
+        return f"{self.collection_name}_private"
+
+    def _private(self, embedder: Embedder, create: bool = False):
+        try:
+            collection = self.client.get_collection(self._private_name, embedding_function=None)
+        except Exception:
+            if not create:
+                return None
+            return self.client.create_collection(
+                name=self._private_name, configuration={"hnsw": {"space": "cosine"}},
+                metadata={"embedding_model": embedder.model_name, "dimension": embedder.dimension},
+                embedding_function=None)
+        if (collection.metadata or {}).get("embedding_model") != embedder.model_name:
+            if create:
+                raise EmbeddingModelMismatch("Private files were indexed with a different embedding model.")
+            return None
+        return collection
+
+    def add_private(self, chunks: list[Chunk], embedder: Embedder, owner: int, batch_size: int = 64) -> int:
+        """Index one person's passages. Returns how many were added."""
+        collection = self._private(embedder, create=True)
+        for start in range(0, len(chunks), batch_size):
+            batch = chunks[start:start + batch_size]
+            collection.add(
+                ids=[f"u{owner}:{c.chunk_id}" for c in batch],
+                embeddings=embedder.embed_documents([embedding_text(c.title, c.text) for c in batch]),
+                documents=[c.text for c in batch],
+                metadatas=[{**{f: getattr(c, f) for f in METADATA_FIELDS}, "owner": int(owner)} for c in batch],
+            )
+        return len(chunks)
+
+    def search_private(self, query: str, embedder: Embedder, owner: int, k: int = 5,
+                       where: dict[str, Any] | None = None) -> list[SearchHit]:
+        """Top-k passages from ONE person's private files. Always filtered by owner."""
+        collection = self._private(embedder)
+        if collection is None or collection.count() == 0:
+            return []
+        mine = {"owner": int(owner)}
+        result = collection.query(
+            query_embeddings=[embedder.embed_query(query)], n_results=k,
+            where={"$and": [mine, where]} if where else mine,
+            include=["documents", "metadatas", "distances"])
+        return [SearchHit(chunk_id=cid, text=doc, score=1.0 - dist, metadata=meta)
+                for cid, doc, meta, dist in zip(result["ids"][0], result["documents"][0],
+                                                result["metadatas"][0], result["distances"][0])]
+
+    def delete_private(self, owner: int, doc_id: str) -> None:
+        try:
+            collection = self.client.get_collection(self._private_name, embedding_function=None)
+        except Exception:
+            return
+        collection.delete(where={"$and": [{"owner": int(owner)}, {"doc_id": doc_id}]})
+
+    def count_private(self, owner: int) -> int:
+        try:
+            collection = self.client.get_collection(self._private_name, embedding_function=None)
+        except Exception:
+            return 0
+        return len(collection.get(where={"owner": int(owner)}, include=[])["ids"])

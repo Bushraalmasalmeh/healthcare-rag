@@ -2,7 +2,7 @@
 
 export type Role = 'staff' | 'admin'
 export interface User { id: number; email: string; name: string; role: Role; language: 'en' | 'ar'; active: boolean; created: number; last_seen: number | null }
-export interface Citation { number: number; source: string; title: string; pages: string; relevance: number; match: 'strong' | 'partial' | 'weak'; language: string; excerpt: string }
+export interface Citation { number: number; source: string; title: string; pages: string; relevance: number; match: 'strong' | 'partial' | 'weak'; language: string; excerpt: string; private?: boolean; doc_id?: string }
 export interface Candidate { source: string; pages: string; rerank: number | null; vector: number; used: boolean }
 export interface Answer {
   question: string; answer: string; language: 'ar' | 'en'; refused: boolean; emergency: boolean; safety_notice: string | null
@@ -10,6 +10,7 @@ export interface Answer {
   details: { seconds: Record<string, number>; reranked: boolean; cut_off: number; candidates: Candidate[] } | null
 }
 export interface DocInfo { source: string; title: string; language: string; pages: number; warnings: string[] }
+export type MyDoc = DocInfo & { doc_id: string }
 export interface Health { status: 'ok' | 'degraded'; documents: number; passages: number; llm: string; embedding_model: string; reranker: string | null; problems: string[] }
 export interface UploadResult { filename: string; status: 'added' | 'duplicate' | 'rejected'; message: string; warnings: string[] }
 export interface Stats {
@@ -20,6 +21,14 @@ export interface Stats {
 }
 export interface Invite { code: string; role: Role; created: number; expires: number; state: 'valid' | 'used' | 'expired' }
 export interface ResetRequest { id: number; email: string; name: string; created: number; status: 'waiting' | 'approved' }
+
+/** Link to the original file. For PDFs the browser jumps to the page. */
+export const docUrl = (source: string, pages?: string) =>
+  `/documents/file/${encodeURIComponent(source)}${pages && /\.pdf$/i.test(source) ? `#page=${parseInt(pages, 10) || 1}` : ''}`
+
+/** Link to one of the signed-in person's own private files. */
+export const mineUrl = (docId: string, source = '', pages?: string) =>
+  `/documents/mine/${encodeURIComponent(docId)}/file${pages && /\.pdf$/i.test(source) ? `#page=${parseInt(pages, 10) || 1}` : ''}`
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message) }
@@ -63,6 +72,13 @@ export const api = {
     files.forEach((f) => form.append('files', f))
     return call<{ results: UploadResult[]; documents: number; passages: number }>('/documents', { method: 'POST', body: form })
   },
+  myDocuments: () => call<MyDoc[]>('/documents/mine'),
+  uploadMine: (files: File[]) => {
+    const form = new FormData()
+    files.forEach((f) => form.append('files', f))
+    return call<{ results: UploadResult[]; documents: number; passages: number }>('/documents/mine', { method: 'POST', body: form })
+  },
+  removeMine: (docId: string) => call(`/documents/mine/${encodeURIComponent(docId)}`, { method: 'DELETE' }),
   stats: (days?: number) => call<Stats>(`/stats${days ? `?days=${days}` : ''}`),
   users: () => call<User[]>('/admin/users'),
   patchUser: (id: number, b: { role?: Role; active?: boolean }) => call(`/admin/users/${id}`, json('PATCH', b)),
