@@ -253,7 +253,8 @@ tr.off td { opacity: .55; }
 .doc-open { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--teal-ink); font-weight: 600; font-size: .9rem; text-decoration: none; justify-self: start; }
 .doc-open:hover { text-decoration: underline; }
 
-.mine { margin-bottom: 22px; }
+.mine { margin: 0 0 22px; }
+.lib-grid { margin-bottom: 22px; }
 .mine-head { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
 .mine-head h3 { display: flex; align-items: center; gap: 8px; }
 .mine-head .hint { margin-top: 4px; max-width: 60ch; }

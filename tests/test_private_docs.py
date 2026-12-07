@@ -118,3 +118,19 @@ def test_private_upload_rejects_what_is_already_shared(tmp_path, monkeypatch):
         join(admin, app.state.accounts.first_admin_invite(), "admin@clinic.test")
         result = admin.post("/documents/mine", files={"files": ("copy.txt", SECRET.encode(), "text/plain")}).json()
     assert result["results"][0]["status"] == "duplicate" and result["documents"] == 0
+
+
+def test_admin_private_file_never_reaches_the_clinic_documents(tmp_path, monkeypatch):
+    app, store, *_ = make_app(tmp_path, monkeypatch)
+    manifest = (tmp_path / "processed" / "manifest.json")
+    before, shared_passages = manifest.read_text(encoding="utf-8"), store.count()
+    with TestClient(app) as admin, TestClient(app) as staff:
+        join(admin, app.state.accounts.first_admin_invite(), "admin@clinic.test")
+        join(staff, admin.post("/admin/invites", json={"role": "staff"}).json()["code"], "s@clinic.test")
+        up = admin.post("/documents/mine", files={"files": ("handover.txt", SECRET.encode(), "text/plain")}).json()
+        assert up["results"][0]["status"] == "added"
+        assert "handover.txt" in sources(admin)                                   # the admin can use it
+        assert [d["source"] for d in admin.get("/documents").json()] == ["dash.pdf"]   # the clinic list is unchanged
+        assert "handover.txt" not in sources(staff)                               # and staff answers never see it
+    assert manifest.read_text(encoding="utf-8") == before and store.count() == shared_passages
+    assert not list((tmp_path / "raw").rglob("*"))

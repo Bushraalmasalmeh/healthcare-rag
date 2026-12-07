@@ -112,4 +112,10 @@ export const AR: Record<string, string> = {
   'Remove this file? It will no longer be used in your answers.': 'حذف هذا الملف؟ لن يُستخدم بعد الآن في إجاباتك.',
   'Clinic documents': 'مستندات العيادة', 'Add my own file': 'إضافة ملف خاص بي', 'Your private file': 'ملفك الخاص',
   'Reading the file and adding it to your private files. Only you can ask about it.': 'جارٍ قراءة الملف وإضافته إلى ملفاتك الخاصة. أنت وحدك من يسأل عنه.',
+  'My documents': 'مستنداتي', 'Add to my documents': 'إضافة إلى مستنداتي', 'From my documents': 'من مستنداتي',
+  'Upload a file only for me': 'رفع ملف لي وحدي', 'Upload to clinic documents': 'رفع إلى مستندات العيادة',
+  'Nothing here yet. PDF, Word, TXT or Markdown, up to 50 MB each.': 'لا شيء هنا بعد. PDF أو Word أو TXT أو Markdown، حتى 50 م.ب للملف.',
+  'Private to you. Only you can ask about and open these. They are never added to the clinic documents, and nobody else’s answers use them.': 'خاصة بك. أنت وحدك من يسأل عنها ويفتحها. لا تُضاف أبداً إلى مستندات العيادة ولا تُستخدم في إجابات أي شخص آخر.',
+  'Reading the file and adding it to My documents. Only you can ask about it; it is not added to the clinic documents.': 'جارٍ قراءة الملف وإضافته إلى مستنداتي. أنت وحدك من يسأل عنه، ولا يُضاف إلى مستندات العيادة.',
+  'Upload from Ask': 'الرفع من صفحة اسأل', 'Nothing here yet. Files you upload on the Ask page appear here.': 'لا شيء هنا بعد. الملفات التي ترفعها من صفحة «اسأل» تظهر هنا.',
 }
