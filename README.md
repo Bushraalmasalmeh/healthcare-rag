@@ -158,16 +158,37 @@ python scripts/search.py "What is the DASH eating plan?"
 python scripts/search.py "ما هو ضغط الدم الطبيعي؟" --language ar
 python scripts/search.py "How do I treat a broken arm?" --show-rejected
 ```
-1. **Vector search** finds the 10 most similar chunks (fast, works across Arabic/English).
+1. **Hybrid search** collects 10 candidate chunks from two searches:
+   - **Vector search** (bge-m3 embeddings) matches by meaning and works across Arabic/English.
+   - **Keyword search** (BM25, `indexing/keyword.py`) matches the exact words, numbers and names.
+     It supplies up to 5 of the 10 candidates (`KEYWORD_K`); Arabic words are matched without the
+     article and with letter variants folded (الأدوية = أدوية). Pure Python, no extra dependency.
 2. **Re-ranking** with `BAAI/bge-reranker-v2-m3` (multilingual cross-encoder) reads the question
    and each passage together and scores relevance from 0 to 1.
 3. **Cut-off:** only chunks scoring at least `RERANK_MIN_SCORE` (0.1) are kept, top 5 at most.
    If none pass, the assistant answers "I don't know" instead of guessing.
+   Passages scoring under a quarter of the best passage's score (`RERANK_RELATIVE_MIN`, 0.25) are
+   dropped too: a barely relevant extra passage can make the small model refuse a question the
+   best passage answers. On the evaluation set this trims 5 of 36 questions and changes no score.
 
 On sample questions, relevant passages scored 0.16 to 0.99 and off-topic questions
 (broken arm, antibiotic dose, migraine) scored 0.001 or lower, while plain vector similarity left
 only a small gap (0.52 vs 0.47). Optional filters: `--language ar|en`. `--no-rerank` falls back to
-vector search with a cosine cut-off of 0.5.
+vector search with a cosine cut-off of 0.5 (keyword search needs the re-ranker, because BM25 scores
+cannot be compared with cosine similarity). `HYBRID_SEARCH=false` gives vector search only.
+
+What hybrid adds, measured on this collection (same 10 candidates, so the same search time,
+about 0.6 s per question either way):
+
+| Query | Vector only | Hybrid |
+|---|---|---|
+| `140/90` | nothing passes the cut-off | diabetes guide p. 7 (0.52), found by keywords |
+| `DASH 2,000 calories` | best passage 0.53 | best passage 0.93, found by keywords |
+| `الصوديوم 2300` | best passage 0.45 | best passage 0.50, found by keywords |
+| The 36 evaluation questions | 100% hit rate, 87% fact recall | the same scores; passages differ on 3 questions |
+
+The evaluation questions are full sentences, which vector search already handles; the gain is on
+short exact terms such as numbers, codes and names.
 
 ## Asking questions
 ```powershell

@@ -20,7 +20,8 @@ THRESHOLDS = [0.0, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5]
 def evaluate_retrieval(questions: list[EvalQuestion], base: Retriever) -> list[dict]:
     """Score all candidates for each question so different cut-offs can be compared offline."""
     probe = Retriever(base.store, base.embedder, base.reranker, top_k=base.candidate_k,
-                      candidate_k=base.candidate_k, min_score=0.0)
+                      candidate_k=base.candidate_k, min_score=0.0, relative_min=0.0,
+                      hybrid=base.hybrid, keyword_k=base.keyword_k)
     rows = []
     for q in questions:
         result = probe.retrieve(q.question)
@@ -122,8 +123,9 @@ def build_report(summary: dict, sweep: list[dict], answers: list[dict], judged: 
         "# Evaluation report",
         "",
         f"Generated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} · LLM `{config.LLM_MODEL}` · "
-        f"embeddings `{config.EMBEDDING_MODEL}` · re-ranker `{config.RERANKER_MODEL}` · cut-off "
-        f"{config.RERANK_MIN_SCORE} · judge `{config.JUDGE_MODEL if judged else 'not run'}`",
+        f"embeddings `{config.EMBEDDING_MODEL}` · re-ranker `{config.RERANKER_MODEL}` · "
+        f"search {'hybrid (vector + keyword)' if config.HYBRID_SEARCH and config.USE_RERANKER else 'vector only'} · cut-off "
+        f"{config.RERANK_MIN_SCORE} (and {config.RERANK_RELATIVE_MIN:g} of the best score) · judge `{config.JUDGE_MODEL if judged else 'not run'}`",
         "",
         f"Questions: {c['answerable']} answerable (English, Arabic and cross-language), "
         f"{c['unanswerable']} not covered by the documents, {c['emergency']} emergencies.",

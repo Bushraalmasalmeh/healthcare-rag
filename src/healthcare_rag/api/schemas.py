@@ -32,6 +32,7 @@ class Candidate(BaseModel):
     rerank: float | None
     vector: float
     used: bool
+    found_by: str = Field("vector", description='"vector", "keyword" or "both" (hybrid search)')
 
 
 class AnswerDetails(BaseModel):

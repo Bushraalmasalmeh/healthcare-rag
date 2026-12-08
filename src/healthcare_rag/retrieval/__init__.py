@@ -1,4 +1,4 @@
-"""Retrieve relevant chunks: dense search, multilingual re-ranking, relevance cut-off, filters."""
+"""Retrieve relevant chunks: hybrid (vector + keyword) search, multilingual re-ranking, relevance cut-off, filters."""
 from .factory import build_retriever
 from .reranker import CrossEncoderReranker, Reranker
 from .retriever import RetrievalResult, RetrievedChunk, Retriever, build_where

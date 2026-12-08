@@ -13,6 +13,7 @@ from healthcare_rag import config
 from healthcare_rag.chunking import Chunk
 
 from .embedder import Embedder, embedding_text
+from .keyword import KeywordIndex
 
 logger = logging.getLogger(__name__)
 
@@ -42,10 +43,13 @@ class VectorStore:
         # Telemetry off: nothing about this (healthcare) workload leaves the machine.
         self.client = chromadb.PersistentClient(path=str(path), settings=Settings(anonymized_telemetry=False))
         self.collection_name = collection
+        self._keyword: tuple[Any, KeywordIndex] | None = None          # shared passages
+        self._keyword_private: dict[int, tuple[Any, KeywordIndex]] = {}   # one index per owner
 
     # ---- writing -----------------------------------------------------------------------
     def rebuild(self, chunks: list[Chunk], embedder: Embedder, batch_size: int = 64) -> int:
         """Replace the whole collection with embeddings of `chunks`. Returns the number indexed."""
+        self._keyword = None
         try:
             self.client.delete_collection(self.collection_name)
         except Exception:  # collection did not exist yet (exception type varies across Chroma versions)
@@ -103,6 +107,46 @@ class VectorStore:
             for cid, doc, meta, dist in zip(result["ids"][0], result["documents"][0],
                                             result["metadatas"][0], result["distances"][0])
         ]
+
+    # ---- keyword search (the other half of hybrid search, see keyword.py) ------------------
+    @staticmethod
+    def _keyword_hits(index: KeywordIndex, query: str, k: int, where: dict[str, Any] | None) -> list[SearchHit]:
+        return [SearchHit(chunk_id=index.ids[i], text=index.texts[i], score=score, metadata=index.metadatas[i])
+                for i, score in index.search(query, k, where)]
+
+    def keyword_search(self, query: str, k: int = 5, where: dict[str, Any] | None = None) -> list[SearchHit]:
+        """Top-k shared passages by BM25 (score is BM25, not a similarity). Only passages that
+        share a word with the query are returned, so this can be empty."""
+        try:
+            collection = self.client.get_collection(self.collection_name, embedding_function=None)
+        except Exception:
+            return []
+        key = (collection.id, collection.count())      # a rebuild or an added passage changes it
+        if self._keyword is None or self._keyword[0] != key:
+            got = collection.get(include=["documents", "metadatas"])
+            self._keyword = (key, KeywordIndex(got["ids"], got["documents"], got["metadatas"]))
+        return self._keyword_hits(self._keyword[1], query, k, where)
+
+    def keyword_search_private(self, query: str, owner: int, k: int = 5,
+                               where: dict[str, Any] | None = None) -> list[SearchHit]:
+        """BM25 over ONE person's private passages. The index is built only from passages
+        fetched with that owner's id, so it cannot contain anyone else's text."""
+        owner = int(owner)
+        try:
+            collection = self.client.get_collection(self._private_name, embedding_function=None)
+        except Exception:
+            return []
+        ids = collection.get(where={"owner": owner}, include=[])["ids"]
+        if not ids:
+            self._keyword_private.pop(owner, None)
+            return []
+        key = hash(tuple(sorted(ids)))
+        cached = self._keyword_private.get(owner)
+        if cached is None or cached[0] != key:
+            got = collection.get(where={"owner": owner}, include=["documents", "metadatas"])
+            cached = (key, KeywordIndex(got["ids"], got["documents"], got["metadatas"]))
+            self._keyword_private[owner] = cached
+        return self._keyword_hits(cached[1], query, k, where)
 
     # ---- private passages (see healthcare_rag/private_docs.py) ----------------------------
     # A separate collection: rebuild() above never touches it, and every passage carries the

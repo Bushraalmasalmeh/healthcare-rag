@@ -54,7 +54,8 @@ def answer_response(answer: Answer) -> AskResponse:
     r = answer.retrieval
     candidates = [Candidate(source=c.metadata["source"], pages=_pages(c.metadata),
                             rerank=None if c.rerank_score is None else round(c.rerank_score, 4),
-                            vector=round(c.dense_score, 4), used=c in r.chunks)
+                            vector=round(c.dense_score, 4), used=c in r.chunks,
+                            found_by=getattr(c, "found_by", "vector"))
                   for c in (r.chunks + r.rejected)[:10]]
     return AskResponse(
         question=answer.question, answer=answer.text, language=answer.language, refused=answer.refused,

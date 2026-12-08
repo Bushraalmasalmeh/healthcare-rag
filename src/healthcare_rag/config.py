@@ -49,6 +49,15 @@ RETRIEVAL_TOP_K = int(os.getenv("RETRIEVAL_TOP_K", "5"))
 RETRIEVAL_CANDIDATE_K = int(os.getenv("RETRIEVAL_CANDIDATE_K", "10"))
 RERANK_MIN_SCORE = float(os.getenv("RERANK_MIN_SCORE", "0.1"))   # re-ranker relevance, 0..1
 DENSE_MIN_SCORE = float(os.getenv("DENSE_MIN_SCORE", "0.5"))     # cosine similarity, used without re-ranker
+# With the re-ranker, also drop passages scoring under this share of the best passage's score.
+# A passage that barely clears the fixed cut-off next to a strong one is noise: it made the 3B
+# model answer "I don't know" although the strong passage held the answer. 0 turns this off.
+RERANK_RELATIVE_MIN = float(os.getenv("RERANK_RELATIVE_MIN", "0.25"))
+# Hybrid search: KEYWORD_K of the candidates come from keyword (BM25) search, the rest from vector
+# search; the re-ranker then orders them all. Needs the re-ranker (keyword scores are not
+# comparable with cosine similarity). HYBRID_SEARCH=false gives vector search only.
+HYBRID_SEARCH = os.getenv("HYBRID_SEARCH", "true").lower() in ("1", "true", "yes")
+KEYWORD_K = int(os.getenv("KEYWORD_K", "5"))
 # API (FastAPI). Localhost only by default. Set API_KEY to require an "X-API-Key" header.
 API_HOST = os.getenv("API_HOST", "127.0.0.1")
 API_PORT = int(os.getenv("API_PORT", "8000"))

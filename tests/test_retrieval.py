@@ -83,3 +83,38 @@ def test_invalid_input_rejected(store):
         Retriever(store, BagOfWordsEmbedder(), top_k=5, candidate_k=2)
     with pytest.raises(ValueError):
         Retriever(store, BagOfWordsEmbedder()).retrieve("   ")
+
+
+class ListReranker:
+    """Gives the passages fixed scores, best first, whatever they say."""
+    model_name = "list-reranker"
+
+    def __init__(self, scores):
+        self.scores = scores
+
+    def score(self, query, passages):
+        return self.scores[:len(passages)]
+
+
+def test_weak_extra_passage_is_dropped_next_to_a_strong_one(store):
+    # 0.13 clears the fixed cut-off (0.1) but is far below the best passage (0.71)
+    retriever = Retriever(store, BagOfWordsEmbedder(), reranker=ListReranker([0.71, 0.47, 0.13, 0.02]),
+                          top_k=4, candidate_k=4, min_score=0.1, relative_min=0.25)
+    result = retriever.retrieve("blood pressure")
+    assert [c.score for c in result.chunks] == [0.71, 0.47]
+    assert [c.score for c in result.rejected] == [0.13, 0.02]
+    assert result.min_score == 0.1          # the "I don't know" cut-off itself is unchanged
+
+
+def test_relative_cut_off_can_be_turned_off_and_never_empties_the_result(store):
+    scores = [0.71, 0.47, 0.13, 0.02]
+    off = Retriever(store, BagOfWordsEmbedder(), reranker=ListReranker(scores),
+                    top_k=4, candidate_k=4, min_score=0.1, relative_min=0.0)
+    assert [c.score for c in off.retrieve("blood pressure").chunks] == [0.71, 0.47, 0.13]
+
+    strict = Retriever(store, BagOfWordsEmbedder(), reranker=ListReranker(scores),
+                       top_k=4, candidate_k=4, min_score=0.1, relative_min=1.0)
+    assert [c.score for c in strict.retrieve("blood pressure").chunks] == [0.71]   # the best one always stays
+
+    with pytest.raises(ValueError):
+        Retriever(store, BagOfWordsEmbedder(), relative_min=1.5)
